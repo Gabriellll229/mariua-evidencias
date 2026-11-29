@@ -572,6 +572,11 @@ table.rd tfoot input{width:34px;text-align:center;border:1px solid var(--border)
 .rd-cfg{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12px;font-weight:700;margin:8px 0}
 .rd-cfg input{width:60px;padding:4px 6px;border-radius:6px;border:1px solid var(--border);background:var(--bg-input);color:var(--text);font-weight:700}
 .rd-in{padding:6px 8px;border:1px solid #cfd8dc;border-radius:6px;font-family:inherit;font-size:13px}
+.rd-fech{background:linear-gradient(135deg,rgba(245,139,58,.14),rgba(245,139,58,.05));border:1px solid #f58b3a;border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:13px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.rd-fech input[type=time]{padding:4px 6px;border-radius:6px;border:1px solid var(--border);background:var(--bg-input);color:var(--text);font-weight:700}
+.rd-fech small{flex-basis:100%;opacity:.75}
+table.rd th.hj{background:#f58b3a;color:#fff}
+table.rd td.hoje input{background:rgba(245,139,58,.18);border-radius:4px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -2200,7 +2205,7 @@ const RD_DS=['D','S','T','Q','Q','S','S'];
 const RD_PADRAO=()=>({ver:0,
   planilhas:[{id:'jac',nome:'Jacobina',sufixo:'JAC',domingo:false},{id:'jac_man',nome:'Manutenção JAC',sufixo:'JAC',domingo:false},{id:'irc',nome:'Irecê',sufixo:'IRC',domingo:false},{id:'srr_fsa',nome:'SRR / FSA',sufixo:'',domingo:true},{id:'srr_fsa_man',nome:'Manutenção SRR/FSA',sufixo:'',domingo:true}],
   codigos:[{k:'X',desc:'Trabalhou',cor:'#00a343',conta:true},{k:'MAN',desc:'Manutenção',cor:'#e8a317',conta:false},{k:'DES',desc:'Deslocamento',cor:'#4a7fb5',conta:false},{k:'CHU',desc:'Chuva',cor:'#5b6c9b',conta:false},{k:'DEV',desc:'Devolução',cor:'#9b59b6',conta:false},{k:'SAQ',desc:'Saque',cor:'#d9534f',conta:false},{k:'OFC',desc:'Oficina',cor:'#8d6e63',conta:false}],
-  meta:{dia:3,excelente:60,meta:50,bom:30}});
+  meta:{dia:3,excelente:60,meta:50,bom:30},fech:{ativo:true,hora:'17:30'}});
 let RD={cfg:null,dados:{},pid:'jac',ano:new Date().getFullYear(),mes:new Date().getMonth()+1,view:'planilha',pincel:'X',pintando:null,pronto:false,sel:{}};
 const rd$=id=>document.getElementById(id);
 const rdKey=(pid,a,m)=>pid+'_'+a+'-'+String(m).padStart(2,'0');
@@ -2221,11 +2226,42 @@ function rdSalvar(k){ const m=RD.dados[k]; if(m) m.ver=Date.now(); rdLocal(); cl
     const alvo=m?firebase.firestore().collection('rdo').doc(k).set(m):firebase.firestore().collection('rdo').doc(k).delete();
     alvo.then(()=>rdMsg('☁️ Salvo no banco às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))).catch(e=>rdMsg('⚠️ Erro ao salvar no banco: '+e.message)); },700); }
 function rdSalvarCfg(){ RD.cfg.ver=Date.now(); rdLocal(); if(window._fbReady) firebase.firestore().collection('rdo_config').doc('geral').set(RD.cfg).then(()=>rdMsg('☁️ Configuração salva')).catch(e=>rdMsg('⚠️ '+e.message)); else rdMsg('⚠️ Salvo só neste navegador (sem banco)'); }
-async function rdoInit(){
-  if(!RD.pronto){ RD.pronto=true; try{ const l=JSON.parse(localStorage.getItem('mariua_rdo')||'null'); if(l){ RD.cfg=l.cfg; RD.dados=l.dados||{}; } }catch(e){} if(!RD.cfg||!RD.cfg.planilhas) RD.cfg=RD_PADRAO(); }
-  rdRender();
-  if(window._fbReady&&!window._rdFb){ window._rdFb=1; try{ const c=await firebase.firestore().collection('rdo_config').doc('geral').get(); if(c.exists&&(c.data().ver||0)>(RD.cfg.ver||0)) RD.cfg=c.data();
-      const sn=await firebase.firestore().collection('rdo').get(); sn.forEach(d=>{ const x=d.data(), l=RD.dados[d.id]; if(!l||(x.ver||0)>(l.ver||0)) RD.dados[d.id]=x; }); rdLocal(); rdRender(); rdMsg('☁️ Conectado ao banco'); }catch(e){ console.warn(e); rdMsg('⚠️ Banco indisponível: '+e.message); } } }
+function rdoLocal(){ if(RD.pronto) return; RD.pronto=true; try{ const l=JSON.parse(localStorage.getItem('mariua_rdo')||'null'); if(l){ RD.cfg=l.cfg; RD.dados=l.dados||{}; } }catch(e){} if(!RD.cfg||!RD.cfg.planilhas) RD.cfg=RD_PADRAO(); RD.cfg.fech=RD.cfg.fech||{ativo:true,hora:'17:30'}; RD.cfg.meta=RD.cfg.meta||RD_PADRAO().meta; }
+async function rdoFb(){ if(!window._fbReady||window._rdFb) return; window._rdFb=1;
+  try{ const c=await firebase.firestore().collection('rdo_config').doc('geral').get(); if(c.exists&&(c.data().ver||0)>(RD.cfg.ver||0)){ RD.cfg=c.data(); RD.cfg.fech=RD.cfg.fech||{ativo:true,hora:'17:30'}; RD.cfg.meta=RD.cfg.meta||RD_PADRAO().meta; }
+    const sn=await firebase.firestore().collection('rdo').get(); sn.forEach(d=>{ const x=d.data(), l=RD.dados[d.id]; if(!l||(x.ver||0)>(l.ver||0)) RD.dados[d.id]=x; }); rdLocal(); rdMsg('☁️ Conectado ao banco'); }catch(e){ console.warn(e); rdMsg('⚠️ Banco indisponível: '+e.message); } }
+async function rdoInit(){ rdoLocal(); rdRender(); await rdoFb(); rdRender(); }
+/* --- fechamento do expediente: soma os postes do dia no total, zera "hoje" e mantém os X --- */
+const rdHojeStr=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const rdMinHora=h=>{ const [a,b]=String(h||'17:30').split(':').map(Number); return (a||0)*60+(b||0); };
+function rdNoMesAtual(){ const h=new Date(); return RD.ano===h.getFullYear()&&RD.mes===h.getMonth()+1; }
+function rdCommit(){ const a=document.activeElement; if(a&&a.blur&&a.closest&&a.closest('#page-rdo')) a.blur(); }
+function rdSomaHoje(m){ return m.equipe.reduce((a,e)=>a+rdN(e.hat)+rdN(e.hbt),0); }
+function rdFecharDia(m,ds,auto){ const d=+ds.slice(8,10); let soma=0; const desf=[]; m.fechados=m.fechados||{}; m.dia=m.dia||{};
+  m.equipe.forEach(e=>{ const at=rdN(e.hat), bt=rdN(e.hbt); if(!at&&!bt) return; e.at=rdN(e.at)+at; e.bt=rdN(e.bt)+bt; soma+=at+bt; let x=false; if(!e.m[d]){ e.m[d]='X'; x=true; } desf.push({id:e.id,at,bt,x}); e.hat=0; e.hbt=0; });
+  if(soma>0) m.dia[d]=rdN(m.dia[d])+soma;
+  m.fechados[d]=Date.now(); m.ult={d,soma,desf,auto:!!auto,quando:Date.now()}; m.hojeData=null; rdSalvar(rdKey(m.pid,m.ano,m.mes)); return soma; }
+function rdFecharAgora(){ rdCommit(); const m=rdMesAtual(); if(!m) return; const soma=rdSomaHoje(m); if(!soma){ showToast('Nada para fechar: lance os postes de hoje nas colunas HOJE AT e HOJE BT'); return; }
+  const ds=m.hojeData||rdHojeStr(); if(!confirm('Fechar o dia '+ds.slice(8,10)+'/'+ds.slice(5,7)+'?\n\nVou somar '+soma+' poste(s) ao total do mês e zerar as colunas HOJE. Os X continuam.')) return;
+  rdFecharDia(m,ds,false); rdRender(); showToast('🔒 Dia fechado: '+soma+' postes somados'); }
+function rdDesfazer(){ rdCommit(); const m=rdMesAtual(); if(!m||!m.ult) return; const u=m.ult; if(!confirm('Desfazer o fechamento do dia '+u.d+'? Os '+u.soma+' postes voltam para as colunas HOJE.')) return;
+  u.desf.forEach(x=>{ const e=m.equipe.find(q=>q.id===x.id); if(!e) return; e.at=Math.max(0,rdN(e.at)-x.at); e.bt=Math.max(0,rdN(e.bt)-x.bt); e.hat=x.at; e.hbt=x.bt; if(x.x&&e.m[u.d]==='X') delete e.m[u.d]; });
+  m.dia[u.d]=Math.max(0,rdN(m.dia[u.d])-u.soma); if(!m.dia[u.d]) delete m.dia[u.d]; delete (m.fechados||{})[u.d]; m.hojeData=rdHojeStr(new Date(m.ano,m.mes-1,u.d)); m.ult=null; rdSalvar(rdKey(m.pid,m.ano,m.mes)); rdRender(); showToast('↩ Fechamento desfeito'); }
+function rdSetHoje(r,campo,v){ const m=rdMesAtual(); m.equipe[r][campo]=rdN(v); m.hojeData=rdSomaHoje(m)>0?(m.hojeData||rdHojeStr()):null; rdSalvar(rdKey(RD.pid,RD.ano,RD.mes)); rdTotais(); rdBanner(); }
+function rdCfgFech(campo,v){ RD.cfg.fech[campo]=v; rdSalvarCfg(); rdBanner(); }
+function rdBanner(){ const e=rd$('rd-fech'), m=rdMesAtual(); if(!e||!m) return; const hoje=new Date(), dd=hoje.getDate(), f=RD.cfg.fech, soma=rdSomaHoje(m), fechado=(m.fechados||{})[dd], ult=m.ult;
+  e.innerHTML=`🕐 <b>Hoje ${String(dd).padStart(2,'0')}/${String(RD.mes).padStart(2,'0')}</b> · postes lançados hoje: <b>${soma}</b> · expediente fecha às <input type="time" value="${f.hora}" onchange="rdCfgFech('hora',this.value)"> <label><input type="checkbox" ${f.ativo?'checked':''} onchange="rdCfgFech('ativo',this.checked)"> fechar sozinho</label> <button class="lp-b" style="padding:5px 12px" onclick="rdFecharAgora()">🔒 Fechar o dia agora</button>${ult?`<button class="lp-b" style="padding:5px 12px" onclick="rdDesfazer()">↩ Desfazer fechamento do dia ${ult.d}</button>`:''}
+    <small>${fechado?'✅ O dia de hoje já foi fechado às '+new Date(fechado).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'.':'Lance os postes de cada encarregado em <b>HOJE AT / HOJE BT</b>. No horário, o site soma tudo no total e zera essas colunas; quem trabalhou continua com o X.'}${ult?' Último fechamento: dia '+ult.d+' · '+ult.soma+' postes'+(ult.auto?' (automático)':' (manual)')+'.':''}</small>`; }
+let RD_FECHANDO=false;
+async function rdAutoFechar(){ if(RD_FECHANDO||!RD.cfg||!RD.cfg.fech||!RD.cfg.fech.ativo) return; RD_FECHANDO=true; rdCommit();
+  try{ const agora=new Date(), hoje=rdHojeStr(agora), passou=agora.getHours()*60+agora.getMinutes()>=rdMinHora(RD.cfg.fech.hora); let feitos=[];
+    for(const k of Object.keys(RD.dados)){ let m=RD.dados[k]; if(!m||!m.hojeData) continue; if(!(m.hojeData<hoje||(m.hojeData===hoje&&passou))) continue;
+      if(window._fbReady){ try{ const d=await firebase.firestore().collection('rdo').doc(k).get(); if(d.exists&&(d.data().ver||0)>(m.ver||0)) m=RD.dados[k]=d.data(); }catch(e){} }
+      if(!m.hojeData) continue; const ds=m.hojeData, soma=rdFecharDia(m,ds,true); feitos.push(ds.slice(8,10)+'/'+ds.slice(5,7)+' ('+soma+' postes)'); }
+    if(feitos.length){ showToast('🔒 Dia fechado automaticamente: '+feitos.join(', ')); const pg=rd$('page-rdo'); if(pg&&pg.classList.contains('active')) rdRender(); } }
+  finally{ RD_FECHANDO=false; } }
+(function(){ const iniciar=()=>{ rdoLocal(); rdAutoFechar(); setInterval(rdAutoFechar,30000); waitFb(async()=>{ await rdoFb(); await rdAutoFechar(); const pg=rd$('page-rdo'); if(pg&&pg.classList.contains('active')) rdRender(); }); };
+  if(document.readyState==='complete') iniciar(); else window.addEventListener('load',iniciar); })();
 /* --- navegação --- */
 function rdSelPlan(id){ RD.pid=id; rdRender(); }
 function rdIr(a,m){ RD.ano=a; RD.mes=m; rdRender(); }
@@ -2264,7 +2300,7 @@ function rdPintar(td,modo){ const m=rdMesAtual(); if(!m) return; const r=+td.dat
   if(novo) e.m[d]=novo; else delete e.m[d]; td.textContent=novo; td.style.setProperty('--c',rdCor(novo)); td.classList.toggle('v',!!novo); rdTotais(); rdSalvar(rdKey(RD.pid,RD.ano,RD.mes)); }
 function rdTotais(){ const m=rdMesAtual(); if(!m) return; let sa=0,sb=0;
   m.equipe.forEach((e,r)=>{ const dias=Object.values(e.m).filter(rdConta).length, a=rd$('rd-dias-'+r), t=rd$('rd-tot-'+r); if(a) a.textContent=dias||''; if(t) t.textContent=rdTotEq(e); sa+=rdN(e.at); sb+=rdN(e.bt); });
-  const f=(id,v)=>{ const x=rd$(id); if(x) x.textContent=v; }; f('rd-f-at',sa); f('rd-f-bt',sb); f('rd-f-tot',sa+sb);
+  const f=(id,v)=>{ const x=rd$(id); if(x) x.textContent=v; }; f('rd-f-at',sa); f('rd-f-bt',sb); f('rd-f-tot',sa+sb); f('rd-f-hat',m.equipe.reduce((a,e)=>a+rdN(e.hat),0)); f('rd-f-hbt',m.equipe.reduce((a,e)=>a+rdN(e.hbt),0));
   rdDias(rdPlan(),m).forEach(x=>f('rd-eq-'+x.d,rdEquipesDia(m,x.d)||'')); }
 function rdSet(r,campo,v){ const m=rdMesAtual(); if(campo==='nome') m.equipe[r].nome=String(v).toUpperCase().trim(); else m.equipe[r][campo]=rdN(v); rdSalvar(rdKey(RD.pid,RD.ano,RD.mes)); if(campo!=='nome'){ rdTotais(); } }
 function rdSetDia(d,v){ const m=rdMesAtual(); if(v===''||rdN(v)===0) delete m.dia[d]; else m.dia[d]=rdN(v); rdSalvar(rdKey(RD.pid,RD.ano,RD.mes)); }
@@ -2300,17 +2336,17 @@ function rdRender(){
   rdRenderMeses(); }
 function rdRenderChips(){ const e=rd$('rd-chips'); if(!e) return; e.innerHTML=RD.cfg.codigos.map(c=>`<button class="rd-chip ${RD.pincel===c.k?'on':''}" style="--c:${c.cor}" onclick="rdPincel('${c.k}')" title="${admEsc(c.desc)}">${admEsc(c.k)}<small>${admEsc(c.desc)}</small></button>`).join('')+`<button class="rd-chip ${RD.pincel==='__apagar'?'on':''}" style="--c:#777" onclick="rdPincel('__apagar')">⌫ Apagar</button><button class="lp-b" style="padding:4px 10px" onclick="rdModalCodigos()">⚙️ Abreviações</button>`; }
 function rdRenderPlanilha(m,pl){
-  const dias=rdDias(pl,m), sab=x=>x.dow===6, cel=(x,r,e)=>{ const v=e.m[x.d]||''; return `<td class="c ${v?'v':''} ${sab(x)?'sab':''} ${x.dow===0?'dom':''}" data-r="${r}" data-d="${x.d}" style="--c:${rdCor(v)}">${admEsc(v)}</td>`; };
-  const tr=m.equipe.map((e,r)=>`<tr><td class="nm"><button onclick="rdMoverEq(${r},-1)" title="Subir">▲</button><button onclick="rdMoverEq(${r},1)" title="Descer">▼</button><input value="${admEsc(e.nome)}" onchange="rdSet(${r},'nome',this.value)"><button onclick="rdDelEq(${r})" title="Remover">🗑</button></td>${dias.map(x=>cel(x,r,e)).join('')}<td class="tot" id="rd-dias-${r}">${Object.values(e.m).filter(rdConta).length||''}</td><td class="num"><input type="number" min="0" value="${rdN(e.at)}" onchange="rdSet(${r},'at',this.value)"></td><td class="num"><input type="number" min="0" value="${rdN(e.bt)}" onchange="rdSet(${r},'bt',this.value)"></td><td class="tot" id="rd-tot-${r}">${rdTotEq(e)}</td></tr>`).join('');
+  const dias=rdDias(pl,m), hj=rdNoMesAtual(), fecha=m.fechados||{}, sab=x=>x.dow===6, cel=(x,r,e)=>{ const v=e.m[x.d]||''; return `<td class="c ${v?'v':''} ${sab(x)?'sab':''} ${x.dow===0?'dom':''}" data-r="${r}" data-d="${x.d}" style="--c:${rdCor(v)}">${admEsc(v)}</td>`; };
+  const tr=m.equipe.map((e,r)=>`<tr><td class="nm"><button onclick="rdMoverEq(${r},-1)" title="Subir">▲</button><button onclick="rdMoverEq(${r},1)" title="Descer">▼</button><input value="${admEsc(e.nome)}" onchange="rdSet(${r},'nome',this.value)"><button onclick="rdDelEq(${r})" title="Remover">🗑</button></td>${dias.map(x=>cel(x,r,e)).join('')}<td class="tot" id="rd-dias-${r}">${Object.values(e.m).filter(rdConta).length||''}</td>${hj?`<td class="num hoje"><input type="number" min="0" value="${rdN(e.hat)||''}" onchange="rdSetHoje(${r},'hat',this.value)"></td><td class="num hoje"><input type="number" min="0" value="${rdN(e.hbt)||''}" onchange="rdSetHoje(${r},'hbt',this.value)"></td>`:''}<td class="num"><input type="number" min="0" value="${rdN(e.at)}" onchange="rdSet(${r},'at',this.value)"></td><td class="num"><input type="number" min="0" value="${rdN(e.bt)}" onchange="rdSet(${r},'bt',this.value)"></td><td class="tot" id="rd-tot-${r}">${rdTotEq(e)}</td></tr>`).join('');
   const sa=m.equipe.reduce((a,e)=>a+rdN(e.at),0), sb=m.equipe.reduce((a,e)=>a+rdN(e.bt),0), c=rdCalc(m,pl);
-  rd$('rd-corpo').innerHTML=`<div class="rd-chips" id="rd-chips"></div>
+  rd$('rd-corpo').innerHTML=`${hj?'<div class="rd-fech" id="rd-fech"></div>':''}<div class="rd-chips" id="rd-chips"></div>
     <div class="rd-aviso" style="margin:0 0 8px;background:rgba(0,163,67,.12);border-color:#00a343">💡 Escolha uma abreviação acima e <b>clique ou arraste</b> sobre os dias. Clicar de novo no mesmo dia apaga. Os sábados ficam em amarelo.</div>
-    <div class="rd-grid-wrap"><table class="rd" id="rd-tab"><thead><tr><th class="nm">${RD_MESES[RD.mes-1].toUpperCase()} ${RD.ano}</th>${dias.map(x=>`<th class="${sab(x)?'sab':''} ${x.dow===0?'dom':''}">${x.d}<small>${RD_DS[x.dow]}</small></th>`).join('')}<th>DIAS</th><th>AT</th><th>BT</th><th>TOTAL</th></tr></thead><tbody>${tr}</tbody>
-    <tfoot><tr><th class="nm" style="font-size:11px">EQUIPES NO DIA</th>${dias.map(x=>`<td id="rd-eq-${x.d}">${rdEquipesDia(m,x.d)||''}</td>`).join('')}<td></td><td id="rd-f-at">${sa}</td><td id="rd-f-bt">${sb}</td><td id="rd-f-tot" class="tot">${sa+sb}</td></tr>
-    <tr><th class="nm" style="font-size:11px">POSTES DO DIA</th>${dias.map(x=>`<td><input type="number" min="0" value="${rdN((m.dia||{})[x.d])||''}" onchange="rdSetDia(${x.d},this.value)"></td>`).join('')}<td colspan="4" style="font-size:11px">soma: <b>${c.somaDia}</b></td></tr></tfoot></table></div>
+    <div class="rd-grid-wrap"><table class="rd" id="rd-tab"><thead><tr><th class="nm">${RD_MESES[RD.mes-1].toUpperCase()} ${RD.ano}</th>${dias.map(x=>`<th class="${sab(x)?'sab':''} ${x.dow===0?'dom':''}" ${fecha[x.d]?'title="Dia fechado"':''}>${x.d}${fecha[x.d]?'🔒':''}<small>${RD_DS[x.dow]}</small></th>`).join('')}<th>DIAS</th>${hj?'<th class="hj">HOJE AT</th><th class="hj">HOJE BT</th>':''}<th>AT</th><th>BT</th><th>TOTAL</th></tr></thead><tbody>${tr}</tbody>
+    <tfoot><tr><th class="nm" style="font-size:11px">EQUIPES NO DIA</th>${dias.map(x=>`<td id="rd-eq-${x.d}">${rdEquipesDia(m,x.d)||''}</td>`).join('')}<td></td>${hj?`<td id="rd-f-hat">${m.equipe.reduce((a,e)=>a+rdN(e.hat),0)}</td><td id="rd-f-hbt">${m.equipe.reduce((a,e)=>a+rdN(e.hbt),0)}</td>`:''}<td id="rd-f-at">${sa}</td><td id="rd-f-bt">${sb}</td><td id="rd-f-tot" class="tot">${sa+sb}</td></tr>
+    <tr><th class="nm" style="font-size:11px">POSTES DO DIA</th>${dias.map(x=>`<td><input type="number" min="0" value="${rdN((m.dia||{})[x.d])||''}" onchange="rdSetDia(${x.d},this.value)"></td>`).join('')}<td colspan="${hj?6:4}" style="font-size:11px">soma: <b>${c.somaDia}</b></td></tr></tfoot></table></div>
     <div class="rd-bar" style="margin-top:10px"><input class="rd-in" id="rd-novo" placeholder="Nome do encarregado" style="text-transform:uppercase" onkeydown="if(event.key==='Enter')rdAddEq()"><button class="lp-b pri" onclick="rdAddEq()">➕ Adicionar encarregado</button></div>
     ${(c.somaEq>0||c.somaDia>0)?`<div class="rd-save" style="margin-top:8px">ℹ️ Soma AT+BT dos encarregados: <b>${c.somaEq}</b> · Soma dos postes do dia: <b>${c.somaDia}</b></div>`:''}`;
-  rdRenderChips(); }
+  rdRenderChips(); rdBanner(); }
 document.addEventListener('mousedown',ev=>{ const td=ev.target.closest&&ev.target.closest('table.rd td.c'); if(!td||ev.button!==0) return; ev.preventDefault(); const m=rdMesAtual(); if(!m) return; const cur=m.equipe[+td.dataset.r].m[td.dataset.d]||''; RD.pintando=(RD.pincel==='__apagar'||cur===RD.pincel)?'limpar':'pintar'; rdPintar(td,RD.pintando); });
 document.addEventListener('mouseover',ev=>{ if(!RD.pintando) return; const td=ev.target.closest&&ev.target.closest('table.rd td.c'); if(td) rdPintar(td,RD.pintando); });
 document.addEventListener('mouseup',()=>{ RD.pintando=null; });
