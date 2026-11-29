@@ -514,30 +514,64 @@ body.dark .lp-titulo{color:#6ee7a0}
 .lp-exi img{width:100%;height:110px;object-fit:contain;background:var(--bg-input);border-radius:6px;display:block}
 .lp-exi .x{position:absolute;top:10px;right:10px;border:none;border-radius:50%;width:22px;height:22px;background:rgba(0,0,0,.65);color:#fff;cursor:pointer}
 .lp-chk{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600}
-/* ===== ABA IA EVIDÊNCIAS (teste) ===== */
-#page-ia{padding:16px;color:var(--text)}
-.ia-aviso{background:linear-gradient(135deg,rgba(0,163,67,.12),rgba(0,163,67,.04));border:1px dashed #00a343;border-radius:12px;padding:12px 14px;font-size:13px;margin-bottom:14px;line-height:1.5}
-.ia-aviso b{color:#00a343}
-.ia-st{font-size:12px;font-weight:700;color:var(--text-sec);margin:8px 0;min-height:16px}
-.ia-cls{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center;margin-bottom:8px}
-.ia-cls .n{font-size:12px;font-weight:800;color:#00a343;white-space:nowrap}
-.ia-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:10px}
-.ia-it{border:1px solid var(--border);border-radius:10px;padding:6px;background:var(--bg-card)}
-.ia-it img{width:100%;height:110px;object-fit:contain;background:var(--bg-input);border-radius:6px;display:block}
-.ia-it select{width:100%;margin-top:6px;padding:6px;border-radius:6px;border:1px solid var(--border);background:var(--bg-input);color:var(--text);font-size:12px}
-.ia-conf{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:800;color:#fff}
-.ia-bx{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
-.ia-bx select{padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--bg-input);color:var(--text)}
-.ia-modos{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
-.ia-modos .lp-b.on{background:#00a343;color:#fff}
-.ia-item{border:1px solid var(--border);border-radius:10px;padding:10px;margin-top:10px;background:var(--bg-card)}
-.ia-item-h{font-weight:800;font-size:13px;color:#00a343;margin-bottom:8px}
-.ia-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
-.ia-slot{border:1px dashed var(--border);border-radius:8px;padding:6px;text-align:center;font-size:11px}
-.ia-slot b{display:block;color:var(--text-sec);margin-bottom:4px}
-.ia-slot img{width:100%;height:90px;object-fit:contain;background:var(--bg-input);border-radius:6px;display:block}
-.ia-slot select{width:100%;margin-top:5px;padding:4px;border-radius:6px;border:1px solid var(--border);background:var(--bg-input);color:var(--text);font-size:11px}
-.ia-slot.vazio{color:var(--text-sec);padding:26px 6px;opacity:.7}
+/* ===== ABA RELATÓRIO DIÁRIO ===== */
+#page-rdo{padding:16px;color:var(--text)}
+.rd-wrap{max-width:1500px;margin:0 auto}
+.rd-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.rd-save{font-size:12px;font-weight:700;color:var(--text-sec)}
+.rd-pills,.rd-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.rd-pill{padding:8px 16px;border-radius:20px;border:1.5px solid var(--border);background:var(--bg-card);color:var(--text);font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
+.rd-pill.on{background:#00a343;border-color:#00a343;color:#fff}
+.rd-bar select,.rd-bar input[type=month]{padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-input);color:var(--text);font-family:inherit;font-size:13px;font-weight:600}
+.rd-sep{width:1px;height:26px;background:var(--border);margin:0 4px}
+.rd-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.rd-chip{padding:5px 10px;border-radius:8px;border:2px solid var(--c);background:var(--bg-card);color:var(--text);font-weight:800;font-size:12px;cursor:pointer;font-family:inherit}
+.rd-chip small{font-weight:600;opacity:.75;margin-left:4px}
+.rd-chip.on{background:var(--c);color:#fff}
+.rd-grid-wrap{overflow:auto;border:1px solid var(--border);border-radius:10px;background:var(--bg-card);max-height:70vh}
+table.rd{border-collapse:separate;border-spacing:0;font-size:12px;user-select:none}
+table.rd th,table.rd td{border-right:1px solid var(--border);border-bottom:1px solid var(--border);text-align:center;padding:0;height:28px;min-width:32px}
+table.rd thead th{position:sticky;top:0;background:var(--bg-card);z-index:3;font-weight:800;line-height:1.1}
+table.rd thead th small{display:block;font-weight:600;font-size:9px;opacity:.7}
+table.rd .nm{position:sticky;left:0;z-index:2;background:var(--bg-card);text-align:left;min-width:190px;padding:0 4px;border-right:2px solid var(--border)}
+table.rd thead .nm{z-index:4}
+table.rd .nm input{width:120px;border:none;background:transparent;color:var(--text);font-weight:800;font-size:12px;font-family:inherit;padding:4px}
+table.rd .nm input:focus{outline:2px solid #00a343;background:var(--bg-input)}
+table.rd .nm button{border:none;background:none;cursor:pointer;font-size:11px;padding:0 2px;opacity:.6}
+table.rd .nm button:hover{opacity:1}
+table.rd td.c{cursor:pointer;font-weight:800;font-size:11px;color:var(--c,inherit)}
+table.rd td.c.v{background:color-mix(in srgb,var(--c) 18%,transparent)}
+table.rd td.c:hover{outline:2px solid #00a343;outline-offset:-2px}
+table.rd .sab{background:#fff700 !important;color:#222 !important}
+table.rd .dom{background:rgba(120,120,120,.18)}
+table.rd .num input{width:44px;text-align:center;border:none;background:transparent;color:var(--text);font-weight:700;font-family:inherit}
+table.rd .num input:focus{outline:2px solid #00a343;background:var(--bg-input)}
+table.rd .tot{font-weight:800;background:rgba(0,163,67,.12);min-width:42px}
+table.rd tfoot td,table.rd tfoot th{font-weight:800;background:var(--bg-card);position:sticky;bottom:0;z-index:2}
+table.rd tfoot input{width:34px;text-align:center;border:1px solid var(--border);border-radius:4px;background:var(--bg-input);color:var(--text);font-weight:700;font-family:inherit}
+.rd-vazio{text-align:center;padding:30px;border:2px dashed var(--border);border-radius:12px;background:var(--bg-card)}
+.rd-mini{display:flex;gap:6px;flex-wrap:wrap}
+.rd-mesbtn{padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-input);color:var(--text);cursor:pointer;font-size:12px;font-weight:700;font-family:inherit}
+.rd-mesbtn.on{border-color:#00a343;background:rgba(0,163,67,.15)}
+.rd-aviso{margin-top:8px;padding:8px 12px;border-radius:8px;background:rgba(232,163,23,.18);border:1px solid #e8a317;font-size:12px;font-weight:600}
+/* painel (copia o layout do Power BI) */
+.rd-pn{background:var(--bg-card);border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.rd-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px solid #f58b3a;margin-bottom:12px}
+.rd-ttl{font-size:26px;font-weight:800;color:#0a9ba0;line-height:1}
+.rd-ttl small{display:block;font-size:13px;color:#7ac8cc;margin-top:6px;letter-spacing:.5px}
+.rd-barra{width:10px;height:56px;background:#f58b3a;transform:skewX(-14deg);border-radius:2px}
+.rd-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;flex:1;min-width:300px}
+.rd-kpi{background:rgba(127,127,127,.09);border-radius:8px;padding:8px 12px}
+.rd-kpi b{display:block;font-size:13px;font-weight:800;margin-bottom:4px}
+.rd-kpi span{display:flex;gap:8px;align-items:baseline;justify-content:center;font-size:22px;font-weight:600}
+.rd-kpi i{font-style:normal;font-size:12px;opacity:.75}
+.rd-card{border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.rd-card h4{margin:0 0 4px;font-size:14px;font-weight:800;opacity:.85}
+.rd-card svg{width:100%;height:auto;display:block}
+.rd-svg text{fill:var(--text);font-family:'Segoe UI',Arial,sans-serif}
+.rd-cfg{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12px;font-weight:700;margin:8px 0}
+.rd-cfg input{width:60px;padding:4px 6px;border-radius:6px;border:1px solid var(--border);background:var(--bg-input);color:var(--text);font-weight:700}
+.rd-in{padding:6px 8px;border:1px solid #cfd8dc;border-radius:6px;font-family:inherit;font-size:13px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -1217,9 +1251,9 @@ function saveEditProfile(){
       <div class="sidebar-icon">💡</div>
       <span class="sidebar-label">LPT Ligação</span>
     </div>
-    <div class="sidebar-item" id="sb-ia" onclick="goTo('ia')">
-      <div class="sidebar-icon">🤖</div>
-      <span class="sidebar-label">IA Evidências</span>
+    <div class="sidebar-item" id="sb-rdo" onclick="goTo('rdo')">
+      <div class="sidebar-icon">📋</div>
+      <span class="sidebar-label">Relatório Diário</span>
     </div>
     <div class="sidebar-item" id="sb-turno" onclick="goTo('turno')">
       <div class="sidebar-icon">⏱️</div>
@@ -1298,9 +1332,9 @@ function saveEditProfile(){
         <div class="orb-btn">💡</div>
         <div class="orb-label">LPT<br>Ligação</div>
       </div>
-      <div class="orb-node" style="--ax:432px;--ay:576px" onclick="goTo('ia')">
-        <div class="orb-btn">🤖</div>
-        <div class="orb-label">IA<br>Evidências</div>
+      <div class="orb-node" style="--ax:432px;--ay:576px" onclick="goTo('rdo')">
+        <div class="orb-btn">📋</div>
+        <div class="orb-label">Relatório<br>Diário</div>
       </div>
       <div class="orb-node" style="--ax:268px;--ay:576px" onclick="goTo('turno')">
         <div class="orb-btn">⏱️</div>
@@ -1369,7 +1403,6 @@ function saveEditProfile(){
       <button class="btn-pdf" onclick="triggerExport('cava','pdf')">📄 Baixar PDF</button>
     </div>
     <button class="btn-outline btn-sm" onclick="onQtdChange('cava')">🔄 Atualizar</button>
-        <button class="btn-outline btn-sm" style="border-color:#00a343;color:#00a343;font-weight:700" onclick="iaDaAba('cava')" title="Escolha todas as fotos e a IA separa por cava, na ordem certa">🤖 Organizar com IA</button>
     <button class="btn-reset btn-sm" onclick="resetPage('cava')">🗑️ Resetar</button>
   </div>
 </div>
@@ -1437,7 +1470,6 @@ function saveEditProfile(){
       <button class="btn-pdf" onclick="triggerExport('poda','pdf')">📄 Baixar PDF</button>
     </div>
     <button class="btn-outline btn-sm" onclick="onQtdChange('poda')">🔄 Atualizar</button>
-        <button class="btn-outline btn-sm" style="border-color:#00a343;color:#00a343;font-weight:700" onclick="iaDaAba('poda')" title="Escolha todas as fotos e a IA separa por poda, antes e depois">🤖 Organizar com IA</button>
     <button class="btn-reset btn-sm" onclick="resetPage('poda')">🗑️ Resetar</button>
   </div>
 </div>
@@ -1497,7 +1529,7 @@ function saveEditProfile(){
   <div class="lp-wrap">
     <div class="lp-top">
       <div class="lp-titulo">💡 LPT — Evidência de Ligação</div>
-      <div class="lp-btns"><button class="lp-b" onclick="iaDaAba('lpt')">🤖 Organizar com IA</button><button class="lp-b pri" onclick="lptGerarPDF()">📄 Gerar PDF</button><button class="lp-b" onclick="lptLimpar()">🗑 Limpar tudo</button></div>
+      <div class="lp-btns"><button class="lp-b pri" onclick="lptGerarPDF()">📄 Gerar PDF</button><button class="lp-b" onclick="lptLimpar()">🗑 Limpar tudo</button></div>
     </div>
     <div class="lp-card"><div class="lp-h">Dados da obra</div>
       <div class="lp-grid">
@@ -1525,50 +1557,14 @@ function saveEditProfile(){
   </div>
 </div>
 
-<div class="page" id="page-ia">
-  <div class="lp-wrap">
-    <div class="lp-top"><div class="lp-titulo">🤖 IA Evidências <span class="lp-sub" style="font-size:12px">TESTE</span></div></div>
-    <div class="ia-aviso"><b>Como funciona:</b> escolha o tipo de obra, ensine a IA com exemplos de cada tipo de foto (um "padrão") e depois envie fotos novas. Ela diz de qual tipo é cada uma e <b>coloca no lugar certo</b>: nos espaços do LPT, ou separada por cava / por poda, já na ordem Antes, Durante, Depois, Trenas. Na <b>IA local</b> a análise acontece no seu aparelho e as fotos não saem dele. Se você ligar a <b>IA avançada</b> (mais abaixo), as fotos analisadas são enviadas ao seu servidor e à Anthropic. Quanto mais exemplos você ensinar à IA local, mais ela acerta.</div>
-    <div class="ia-modos" id="ia-modos">
-      <button class="lp-b" id="iam-lpt" onclick="iaModo('lpt')">💡 LPT Ligação</button>
-      <button class="lp-b" id="iam-cava" onclick="iaModo('cava')">⛏️ Cava em Rocha</button>
-      <button class="lp-b" id="iam-poda" onclick="iaModo('poda')">🌿 Poda</button>
-    </div>
-    <div class="lp-card"><div class="lp-h">1) Padrões que ela reconhece <span class="lp-sub" id="ia-modo-nome"></span></div>
-      <div id="ia-classes"></div>
-      <div class="ia-bx">
-        <button class="lp-b" onclick="iaNovaClasse()">+ Novo padrão</button>
-        <select id="ia-cli"></select>
-        <button class="lp-b" id="ia-btn-aprender" onclick="iaAprenderAba()">📚 Aprender com as fotos já colocadas</button>
-        <button class="lp-b" onclick="iaApagarTudo()">🗑 Apagar treinamento</button>
-      </div>
-      <div class="lp-sub" style="display:block;margin-top:6px" id="ia-dica"></div>
-    </div>
-    <div class="lp-card"><div class="lp-h">2) Identificar fotos novas</div>
-      <div class="ia-bx" id="ia-opcoes" style="margin:0 0 10px">
-        <label class="lp-sub" style="margin:0">Como agrupar
-          <select id="ia-agr" onchange="iaReagrupar()"><option value="fixo">Pela ordem dos arquivos, de N em N (a IA só ajeita a ordem dentro de cada grupo)</option><option value="seq">Pela sequência (a IA descobre onde começa cada item)</option><option value="num">Pelo número lido na foto (IA avançada)</option></select></label>
-        <label class="lp-sub" style="margin:0" id="ia-lbl-ini">Começar no nº <input type="number" id="ia-ini" value="1" min="1" style="width:70px;padding:6px;border-radius:6px;border:1px solid var(--border);background:var(--bg-input);color:var(--text)" onchange="iaRender2()"></label>
-      </div>
-      <button class="lp-b pri" onclick="document.getElementById('ia-file').click()">📸 Escolher fotos para identificar</button>
-      <input type="file" id="ia-file" accept="image/*" multiple style="display:none" onchange="iaClassificar(this)">
-      <input type="file" id="ia-file-ex" accept="image/*" multiple style="display:none" onchange="iaAddExArq(this)">
-      <div class="ia-st" id="ia-qual" style="margin:8px 0 0"></div>
-      <div class="ia-st" id="ia-status"></div>
-      <div id="ia-res" class="ia-res"></div>
-      <div id="ia-itens"></div>
-      <div id="ia-acoes" class="ia-bx"></div>
-    </div>
-    <div class="lp-card"><div class="lp-h">⚡ IA avançada (Claude) <span class="lp-sub">opcional · lê números e legendas nas fotos e entende instruções escritas</span></div>
-      <div class="lp-sub" style="display:block;margin:0 0 10px">Ela usa um servidor seu, que guarda a chave da Anthropic com segurança (veja o arquivo LEIA-ME). <b>As fotos analisadas por ela são enviadas ao seu servidor e à Anthropic.</b> Quando ligada, ela identifica as fotos no lugar da IA local, e você pode mandar a IA local <b>aprender com ela</b> para ficar cada vez mais independente.</div>
-      <div class="lp-grid"><label>Endereço do servidor da IA<input type="text" id="iaa-url" placeholder="https://mariua-ia.seu-usuario.workers.dev"></label>
-        <label>Chave de acesso<input type="password" id="iaa-token" autocomplete="off"></label></div>
-      <label class="lp-chk" style="margin-top:10px"><input type="checkbox" id="iaa-usar"> Usar a IA avançada ao identificar fotos</label>
-      <label class="lp-chk" style="margin-top:6px"><input type="checkbox" id="iaa-comp" checked> Compartilhar esta configuração com a equipe (salva no banco)</label>
-      <label style="display:block;margin-top:10px;font-size:11px;font-weight:700;color:var(--text-sec)">EXPLIQUE À IA COMO RECONHECER <span id="iaa-modo" style="text-transform:none"></span>
-        <textarea id="iaa-instr" rows="5" style="width:100%;box-sizing:border-box;margin-top:4px;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--bg-input);color:var(--text);font-family:inherit;font-size:13px"></textarea></label>
-      <div class="ia-bx"><button class="lp-b pri" onclick="iaaSalvar()">💾 Salvar</button><button class="lp-b" onclick="iaaTestar()">🔌 Testar conexão</button><button class="lp-b" onclick="iaaRestaurar()">↺ Instrução padrão</button></div>
-    </div>
+<div class="page" id="page-rdo">
+  <div class="rd-wrap">
+    <div class="rd-top"><div class="lp-titulo">📋 Relatório Diário de Obras</div><span class="rd-save" id="rd-save"></span></div>
+    <div class="rd-pills" id="rd-pills"></div>
+    <div class="rd-bar" id="rd-bar"></div>
+    <div id="rd-corpo"></div>
+    <div class="lp-card" id="rd-meses" style="margin-top:14px"></div>
+    <input type="file" id="rd-file" accept=".xlsx,.xlsm,.xls" style="display:none" onchange="rdImportar(this)">
   </div>
 </div>
 
@@ -2197,159 +2193,178 @@ async function lptGerarPDF(){
   const nome='LPT_evidencia_'+((LPT.nota||LPT.proj||'relatorio').replace(/[^\w\-]+/g,'_'))+'.pdf'; doc.save(nome); showToast('✅ PDF gerado!');
 }
 
-/* ===== IA EVIDÊNCIAS (teste): MobileNet no navegador + classificação por exemplos (KNN) · LPT, Cava, Poda ===== */
-const IA_MODOS={lpt:{nome:'LPT Ligação',cls:['Fachada e padrão','Medidor (leitura zero)','Instalação interna','Centro de distribuição']},
-  cava:{nome:'Cava em Rocha',cls:['Antes','Durante','Depois','Trena 1','Trena 2']}, poda:{nome:'Poda',cls:['Antes','Depois']}};
-let IA={modo:'lpt',M:{},res:[],itens:[],sobra:[],mod:null,carregando:null,pronto:false}, IA_CARREGOU=false;
-const ia$=id=>document.getElementById(id);
-const iaId=()=>'c'+Math.random().toString(36).slice(2,8);
-const iaE=()=>IA.M[IA.modo];
-const iaChave=m=>m==='lpt'?'mariua_ia':'mariua_ia_'+m, iaDoc=m=>m==='lpt'?'evidencias':m;
-function iaPadrao(m){ IA.M[m]={cls:IA_MODOS[m].cls.map((n,i)=>({id:iaId(),nome:n,slot:i})),ex:[],ver:0}; }
-function iaNorm(d){ let n=0; for(let i=0;i<d.length;i++) n+=d[i]*d[i]; n=Math.sqrt(n)||1; const o=new Float32Array(d.length); for(let i=0;i<d.length;i++) o[i]=d[i]/n; return o; }
-function iaPack(v){ let t=''; for(let i=0;i<v.length;i++) t+=String.fromCharCode(Math.max(-127,Math.min(127,Math.round(v[i]*127)))&255); return btoa(t); }
-function iaUnpack(t){ const s=atob(t), v=new Float32Array(s.length); for(let i=0;i<s.length;i++){ let x=s.charCodeAt(i); if(x>127) x-=256; v[i]=x/127; } return iaNorm(v); }
-function iaStatus(m){ const e=ia$('ia-status'); if(e) e.textContent=m||''; }
-function iaImgEl(src){ return new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=()=>rej(new Error('imagem inválida')); i.src=src; }); }
-/* --- IA: carrega o modelo só quando precisa (1ª vez baixa alguns MB e fica em cache) --- */
-function iaLib(){ if(IA.carregando) return IA.carregando;
-  IA.carregando=(async()=>{
-    if(!window.tf) await new Promise((res,rej)=>{ const sc=document.createElement('script'); sc.src='https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js'; sc.onload=res; sc.onerror=()=>rej(new Error('Não consegui baixar a biblioteca de IA. Verifique a internet.')); document.head.appendChild(sc); });
-    let ult; for(const a of ['0.50','0.25']){ try{ iaStatus('Baixando o modelo de IA ('+a+')... só na primeira vez'); const m=await tf.loadLayersModel('https://storage.googleapis.com/tfjs-models/tfjs/mobilenet_v1_'+a+'_224/model.json');
-      IA.mod=tf.model({inputs:m.inputs,outputs:m.getLayer('conv_pw_13_relu').output}); IA.pronto=true; return IA.mod; }catch(e){ ult=e; } }
-    throw new Error('Não consegui baixar o modelo de IA'+(ult&&ult.message?' ('+ult.message+')':'')+'.'); })().catch(e=>{ IA.carregando=null; throw e; });
-  return IA.carregando; }
-IA.emb=async function(src){ await iaLib(); const im=await iaImgEl(src);
-  const t=tf.tidy(()=>{ const x=tf.browser.fromPixels(im).resizeBilinear([224,224]).toFloat().div(127).sub(1).expandDims(0); return IA.mod.predict(x).mean([1,2]).squeeze(); });
-  const d=Float32Array.from(await t.data()); t.dispose(); return iaNorm(d); };
-/* --- Classificação: vizinhos mais parecidos entre os exemplos ensinados --- */
-function iaPrever(v){
-  const ex=iaE().ex.filter(e=>e.v&&e.v.length===v.length); if(!ex.length) return null;
-  const sims=ex.map(e=>{ let d=0; for(let i=0;i<v.length;i++) d+=v[i]*e.v[i]; return {c:e.c,s:d}; }).sort((a,b)=>b.s-a.s).slice(0,5), peso={};
-  sims.forEach(x=>{ peso[x.c]=(peso[x.c]||0)+Math.pow(Math.max(0,x.s),6); });
-  const tot=Object.values(peso).reduce((a,b)=>a+b,0)||1, probs={}; let mc=null, mp=-1; for(const c in peso){ probs[c]=peso[c]/tot; if(peso[c]>mp){ mp=peso[c]; mc=c; } }
-  return {c:mc,conf:mp/tot,sim:sims[0].s,probs}; }
-/* --- Persistência: neste navegador + banco de dados (compartilhado com a equipe) --- */
-function iaSalvar(){ const E=iaE(); E.ver=Date.now(); const dados={cls:E.cls,ex:E.ex.map(e=>({c:e.c,t:e.t})),ver:E.ver};
-  try{ localStorage.setItem(iaChave(IA.modo),JSON.stringify(dados)); }catch(e){ showToast('⚠️ Treinamento grande demais para salvar neste navegador'); }
-  if(window._fbReady) firebase.firestore().collection('ia').doc(iaDoc(IA.modo)).set(dados).catch(e=>showToast('⚠️ Erro ao salvar o treinamento no banco: '+e.message)); }
-function iaAdotar(m,d){ if(!IA.M[m]) iaPadrao(m); const E=IA.M[m]; E.cls=d.cls||[]; E.ver=d.ver||0; E.ex=(d.ex||[]).map(e=>({c:e.c,t:e.t,v:iaUnpack(e.t)})); }
-function iaPrepara(){ if(IA_CARREGOU) return; IA_CARREGOU=true; for(const m of Object.keys(IA_MODOS)){ try{ const l=JSON.parse(localStorage.getItem(iaChave(m))||'null'); if(l&&l.cls) iaAdotar(m,l); }catch(e){} if(!IA.M[m]||!IA.M[m].cls.length) iaPadrao(m); } iaaCarregar(); }
-function iaDaAba(m){ iaPrepara(); goTo('ia'); iaModo(m); const f=document.getElementById('ia-file'); if(f) f.click(); }
-async function iaInit(){
-  iaPrepara();
-  await lptCarregar(); iaRender();
-  if(window._fbReady&&!window._iaFb){ window._iaFb=1; try{ for(const m of Object.keys(IA_MODOS)){ const d=await firebase.firestore().collection('ia').doc(iaDoc(m)).get();
-      if(d.exists&&(d.data().ver||0)>(IA.M[m].ver||0)){ iaAdotar(m,d.data()); try{ localStorage.setItem(iaChave(m),JSON.stringify(d.data())); }catch(e){} } }
-      if(!IAA.url){ const c=await firebase.firestore().collection('config').doc('ia_avancada').get(); if(c.exists){ IAA.url=c.data().url||''; IAA.token=c.data().token||''; IAA.instr=Object.assign({},c.data().instr||{},IAA.instr); try{ localStorage.setItem('mariua_ia_adv',JSON.stringify(IAA)); }catch(e){} } }
-      iaRender(); }catch(e){ console.warn(e); } } }
-function iaModo(m){ IA.modo=m; IA.res=[]; IA.itens=[]; IA.sobra=[]; iaStatus(''); iaRender(); }
-function iaRender(){
-  const m=IA.modo, E=iaE(), multi=m!=='lpt';
-  Object.keys(IA_MODOS).forEach(k=>{ const b=ia$('iam-'+k); if(b) b.classList.toggle('on',k===m); });
-  ia$('ia-modo-nome').textContent=IA_MODOS[m].nome;
-  ia$('ia-classes').innerHTML=E.cls.map(c=>{ const n=E.ex.filter(e=>e.c===c.id).length;
-    return `<div class="ia-cls"><input type="text" value="${admEsc(c.nome)}" onchange="iaRenomear('${c.id}',this.value)"><span class="n">${n} exemplo${n===1?'':'s'}</span><button class="lp-b" onclick="iaPedirEx('${c.id}')">+ Exemplos</button><button class="lp-b" title="Remover este padrão" onclick="iaRemoverClasse('${c.id}')">🗑</button></div>`; }).join('');
-  ia$('ia-cli').style.display=multi?'none':''; ia$('ia-cli').innerHTML=LPT.clientes.map((c,i)=>`<option value="${i}">Cliente ${i+1}${c.portal?' · portal '+admEsc(c.portal):''}${c.nome?' · '+admEsc(c.nome):''}</option>`).join('');
-  ia$('ia-btn-aprender').textContent=multi?'📚 Aprender com as fotos da aba '+IA_MODOS[m].nome:'📚 Aprender com as fotos do LPT';
-  ia$('ia-dica').textContent=multi?'As fotos que já estão na aba '+IA_MODOS[m].nome+' (cada uma na sua posição: '+IA_MODOS[m].cls.join(', ')+') viram exemplos prontos.':'As fotos que já estão nos 4 espaços de um cliente na aba LPT viram exemplos prontos.';
-  ia$('ia-opcoes').style.display=multi?'flex':'none'; ia$('ia-qual').textContent=iaaPronta()?'Usando: ⚡ IA avançada (Claude)':'Usando: IA local (treinada por você)'; iaaRender(); iaRender2(); }
-function iaRender2(){ if(IA.modo==='lpt'){ ia$('ia-itens').innerHTML=''; iaRenderRes(); } else { ia$('ia-res').innerHTML=''; iaRenderItens(); } }
-function iaRenomear(id,v){ const c=iaE().cls.find(x=>x.id===id); if(c&&v.trim()){ c.nome=v.trim(); iaSalvar(); iaRender2(); } }
-function iaNovaClasse(){ const n=prompt('Nome do novo padrão (ex.: Poste instalado, Cava aberta):'); if(!n||!n.trim()) return; iaE().cls.push({id:iaId(),nome:n.trim()}); iaSalvar(); iaRender(); }
-function iaRemoverClasse(id){ const E=iaE(), c=E.cls.find(x=>x.id===id); if(!c||!confirm('Remover o padrão "'+c.nome+'" e os exemplos dele?')) return; E.cls=E.cls.filter(x=>x.id!==id); E.ex=E.ex.filter(e=>e.c!==id); iaSalvar(); iaRender(); }
-function iaApagarTudo(){ if(!confirm('Apagar TODO o treinamento de "'+IA_MODOS[IA.modo].nome+'" (padrões e exemplos)?')) return; iaPadrao(IA.modo); IA.res=[]; IA.itens=[]; IA.sobra=[]; iaSalvar(); iaRender(); showToast('Treinamento apagado'); }
-function iaPedirEx(id){ IA._alvo=id; ia$('ia-file-ex').click(); }
-function iaAddEx(cid,v){ const E=iaE(); E.ex.push({c:cid,t:iaPack(v),v:iaUnpack(iaPack(v))}); const mesmos=E.ex.filter(e=>e.c===cid); if(mesmos.length>80) E.ex.splice(E.ex.indexOf(mesmos[0]),1); if(E.ex.length>350) E.ex.shift(); }
-async function iaAddExArq(inp){ const fs=[...inp.files].slice(0,60), cid=IA._alvo; inp.value=''; if(!cid||!fs.length) return;
-  try{ for(let i=0;i<fs.length;i++){ iaStatus('Aprendendo '+(i+1)+'/'+fs.length+'...'); const src=await lptImg(fs[i],1100); iaAddEx(cid,await IA.emb(src)); }
-    iaSalvar(); iaStatus('✅ '+fs.length+' exemplo(s) aprendido(s)'); iaRender(); }catch(e){ iaStatus('❌ '+e.message); } }
-async function iaAprenderAba(){
-  const m=IA.modo, E=iaE(); await lptCarregar(); let lista=[];
-  if(m==='lpt'){ const c=LPT.clientes[+ia$('ia-cli').value||0]; (c?c.fotos:[]).forEach((f,j)=>{ if(f) lista.push({slot:j,d:f}); }); }
-  else { const S0=S[m]||{}, re=new RegExp('^'+m+'_(\\d+)_(\\d+)$'); for(const k in S0){ const mm=k.match(re); if(mm&&S0[k]&&S0[k].d) lista.push({item:+mm[1],slot:+mm[2],d:S0[k].d}); } lista.sort((a,b)=>a.item-b.item||a.slot-b.slot); lista=lista.slice(0,60); }
-  if(!lista.length){ iaStatus(m==='lpt'?'Esse cliente não tem fotos nos espaços do LPT.':'A aba '+IA_MODOS[m].nome+' ainda não tem fotos.'); return; }
-  let n=0; try{ for(const x of lista){ const cl=E.cls.find(c=>c.slot===x.slot); if(!cl) continue; iaStatus('Aprendendo '+(n+1)+'/'+lista.length+'...'); iaAddEx(cl.id,await IA.emb(x.d)); n++; }
-    if(!n){ iaStatus('Nenhuma foto encaixou nos padrões.'); return; } iaSalvar(); iaStatus('✅ '+n+' exemplo(s) aprendido(s)'); iaRender(); }catch(e){ iaStatus('❌ '+e.message); } }
-const iaAprenderLpt=iaAprenderAba;
-async function iaClassificar(inp){ const fs=[...inp.files].slice(0,200); inp.value=''; if(!fs.length) return; const E=iaE(), multi=IA.modo!=='lpt', adv=iaaPronta();
-  if(!adv&&!E.ex.length){ showToast('Ensine primeiro a IA local (ou ligue a IA avançada)'); return; }
-  if(multi) fs.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'})); IA.res=[]; IA.itens=[]; IA.sobra=[];
-  try{
-    if(adv){ const srcs=[]; for(let i=0;i<fs.length;i++){ iaStatus('Preparando '+(i+1)+'/'+fs.length+'...'); srcs.push(await lptImg(fs[i],multi?1600:1100)); }
-      const rs=await iaaClassificar(srcs,fs.map(f=>f.name));
-      IA.res=srcs.map((src,k)=>{ const r=rs[k]||{}, cl=(r.slot!==null&&r.slot!==undefined)?E.cls.find(c=>c.slot===+r.slot):null, conf=Math.max(0,Math.min(1,+r.confianca||0));
-        return {src,v:null,nome:fs[k].name,c:cl?cl.id:'',conf:cl?conf:0,probs:cl?{[cl.id]:conf}:{},num:(r.numero!==null&&r.numero!==undefined&&!isNaN(+r.numero))?+r.numero:null,leitura:r.leitura||'',adv:true}; });
-      if(multi&&IA.res.filter(p=>p.num).length>=IA.res.length/2) ia$('ia-agr').value='num'; }
-    else for(let i=0;i<fs.length;i++){ iaStatus('Analisando '+(i+1)+'/'+fs.length+'...'); const src=await lptImg(fs[i],multi?1600:1100), v=await IA.emb(src), p=iaPrever(v);
-      IA.res.push({src,v,nome:fs[i].name,c:p&&p.conf>=.4?p.c:'',conf:p?p.conf:0,probs:p?p.probs:{}}); }
-    if(multi) iaAgrupar(); iaStatus('✅ '+fs.length+' foto(s) analisada(s)'+(adv?' pela IA avançada':'')+'. Confira e corrija se precisar.'); iaRender2(); }catch(e){ iaStatus('❌ '+e.message); } }
-/* --- IA avançada (Claude): chama o SEU servidor, que guarda a chave da Anthropic --- */
-const IAA_INSTR={
-  lpt:'Cada unidade consumidora (LPT) tem 4 fotos: Foto 1 = fachada da casa com o padrão de entrada instalado; Foto 2 = medidor, com o número e a leitura zero visíveis; Foto 3 = instalação interna (cômodo com lâmpada acesa); Foto 4 = centro de distribuição (quadro com disjuntores). Se aparecer um número de portal na foto, informe em "numero".',
-  cava:'Cada cava tem 5 fotos: Antes = terreno ou rocha ainda sem escavação; Durante = escavação ou furação em andamento, com equipe ou ferramenta; Depois = cava aberta e concluída; Trena 1 e Trena 2 = fotos com trena medindo a cava (por exemplo profundidade e largura). Se o número da cava estiver escrito na foto (legenda, placa, carimbo), informe em "numero".',
-  poda:'Cada poda tem 2 fotos: Antes e Depois da poda de vegetação perto da rede elétrica. Normalmente a foto traz escrito o número da poda e se é antes ou depois: leia esse texto e informe "numero" e o padrão. Se não estiver escrito, deduza: antes = vegetação tocando ou perto dos fios; depois = vegetação removida.'};
-let IAA={url:'',token:'',usar:false,instr:{}};
-function iaaCarregar(){ try{ const c=JSON.parse(localStorage.getItem('mariua_ia_adv')||'null'); if(c) IAA=Object.assign(IAA,c); }catch(e){} IAA.instr=IAA.instr||{}; }
-function iaaPronta(){ return !!(IAA.usar&&IAA.url&&IAA.token); }
-function iaaRender(){ if(!ia$('iaa-url')) return; ia$('iaa-url').value=IAA.url||''; ia$('iaa-token').value=IAA.token||''; ia$('iaa-usar').checked=!!IAA.usar; ia$('iaa-instr').value=IAA.instr[IA.modo]||IAAI(IA.modo); ia$('iaa-modo').textContent='· '+IA_MODOS[IA.modo].nome; }
-const IAAI=m=>IAA_INSTR[m]||'';
-function iaaLer(){ IAA.url=ia$('iaa-url').value.trim().replace(/\/+$/,''); IAA.token=ia$('iaa-token').value.trim(); IAA.usar=ia$('iaa-usar').checked; IAA.instr[IA.modo]=ia$('iaa-instr').value; }
-function iaaSalvar(){ iaaLer(); try{ localStorage.setItem('mariua_ia_adv',JSON.stringify(IAA)); }catch(e){}
-  if(ia$('iaa-comp').checked&&window._fbReady) firebase.firestore().collection('config').doc('ia_avancada').set({url:IAA.url,token:IAA.token,instr:IAA.instr}).catch(e=>showToast('⚠️ Erro ao salvar no banco: '+e.message));
-  showToast('✅ Configuração da IA salva'); iaRender(); }
-function iaaRestaurar(){ ia$('iaa-instr').value=IAAI(IA.modo); }
-async function iaaChamar(corpo){ let r; try{ r=await fetch(IAA.url,{method:'POST',headers:{'content-type':'application/json','x-mariua-token':IAA.token},body:JSON.stringify(corpo)}); }catch(e){ throw new Error('Não consegui falar com o servidor da IA. Confira o endereço e a internet.'); }
-  let j=null; try{ j=await r.json(); }catch(e){} if(!r.ok||!j||j.ok===false) throw new Error((j&&j.erro)||('O servidor da IA respondeu '+r.status)); return j; }
-async function iaaTestar(){ iaaLer(); try{ iaStatus('Testando...'); const j=await iaaChamar({acao:'ping'}); iaStatus('✅ IA avançada conectada'+(j.modelo?' · modelo '+j.modelo:'')); }catch(e){ iaStatus('❌ '+e.message); } }
-function iaaReduz(src,max){ return new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>{ const k=Math.min(1,max/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height); res(c.toDataURL('image/jpeg',0.8).split(',')[1]); }; im.onerror=()=>rej(new Error('imagem inválida')); im.src=src; }); }
-async function iaaClassificar(srcs,nomes){ const E=iaE(), classes=E.cls.filter(c=>c.slot!==undefined).map(c=>({slot:c.slot,nome:c.nome})), out=new Array(srcs.length).fill(null), LOTE=4;
-  for(let i=0;i<srcs.length;i+=LOTE){ iaStatus('IA avançada analisando '+Math.min(i+LOTE,srcs.length)+'/'+srcs.length+'...'); const imagens=[];
-    for(let k=i;k<Math.min(i+LOTE,srcs.length);k++) imagens.push({id:'i'+k,nome:nomes[k],b64:await iaaReduz(srcs[k],1024)});
-    const j=await iaaChamar({acao:'classificar',tipoObra:IA_MODOS[IA.modo].nome,instrucoes:IAA.instr[IA.modo]||IAAI(IA.modo),classes,imagens});
-    (j.resultados||[]).forEach(r=>{ const k=parseInt(String(r.id).replace('i',''),10); if(!isNaN(k)&&k<out.length) out[k]=r; }); }
-  return out; }
-/* --- LPT: uma foto por padrão, enviada para os espaços de um cliente --- */
-function iaRenderRes(){
-  const r=ia$('ia-res'); if(!r) return; const E=iaE(), op=sel=>`<option value="">— sem padrão —</option>`+E.cls.map(c=>`<option value="${c.id}" ${c.id===sel?'selected':''}>${admEsc(c.nome)}</option>`).join('');
-  const ordem=IA.res.map((x,i)=>i).sort((a,b)=>{ const ia=E.cls.findIndex(c=>c.id===IA.res[a].c), ib=E.cls.findIndex(c=>c.id===IA.res[b].c); return (ia<0?99:ia)-(ib<0?99:ib)||IA.res[b].conf-IA.res[a].conf; });
-  r.innerHTML=ordem.map(i=>{ const x=IA.res[i], cor=x.conf>=.75?'#00a343':(x.conf>=.5?'#e8a317':'#d9534f');
-    return `<div class="ia-it"><img src="${x.src}" alt=""><select onchange="IA.res[${i}].c=this.value;iaRenderRes()">${op(x.c)}</select><span class="ia-conf" style="background:${cor}">${x.c?Math.round(x.conf*100)+'% de certeza':'revisar'}</span></div>`; }).join('');
-  ia$('ia-acoes').innerHTML=IA.res.length?`<button class="lp-b" onclick="iaAprenderCorrecoes()">🎓 Aprender com estas fotos</button><button class="lp-b pri" onclick="iaEnviarLpt()">📤 Enviar para o cliente selecionado no LPT</button>`:''; }
-async function iaAprenderCorrecoes(){ let n=0; try{ for(const x of IA.res){ if(x.c){ if(!x.v) x.v=await IA.emb(x.src); iaAddEx(x.c,x.v); n++; } } }catch(e){ iaStatus('❌ '+e.message); return; } if(!n){ showToast('Nenhuma foto com padrão definido'); return; } iaSalvar(); iaRender(); showToast('✅ A IA aprendeu com '+n+' foto(s)'); }
-async function iaEnviarLpt(){ await lptCarregar(); const ci=+ia$('ia-cli').value||0, cli=LPT.clientes[ci]; if(!cli){ showToast('Selecione um cliente do LPT'); return; }
-  let ok=0, falt=[]; for(let j=0;j<4;j++){ const cl=iaE().cls.find(x=>x.slot===j); const cand=cl?IA.res.filter(x=>x.c===cl.id).sort((a,b)=>b.conf-a.conf)[0]:null;
-    if(cand){ if(cli.fotos[j]&&!confirm('O espaço "'+LPT_FOTOS[j]+'" já tem foto. Substituir?')) continue; cli.fotos[j]=cand.src; ok++; } else falt.push(LPT_FOTOS[j]); }
-  lptSalvar(); showToast(ok?'✅ '+ok+' foto(s) enviada(s) ao LPT'+(falt.length?' · faltou: '+falt.join(', '):''):'Nenhuma foto de padrão LPT para enviar'); if(ok) goTo('lpt'); }
-/* --- Cava / Poda: separa por item (cava/poda) e ordena Antes → Durante → Depois → Trenas --- */
-function iaSlotCls(){ const o={}; iaE().cls.forEach(c=>{ if(c.slot!==undefined) o[c.slot]=c.id; }); return o; }
-function iaMelhor(ch,slotCls,n){ let melhor=null, mb=-1; const usado=new Array(n).fill(false), atual=[];
-  (function rec(k,soma){ if(k===ch.length){ if(soma>mb){ mb=soma; melhor=atual.slice(); } return; } for(let s=0;s<n;s++){ if(usado[s]) continue; usado[s]=true; atual[k]=s; rec(k+1,soma+((ch[k].probs&&ch[k].probs[slotCls[s]])||0)); usado[s]=false; } })(0,0);
-  const out={}; (melhor||[]).forEach((s,k)=>{ out[s]=ch[k]; }); return out; }
-function iaAgrupar(){ const n=IA_MODOS[IA.modo].cls.length, slotCls=iaSlotCls(), agr=(ia$('ia-agr')||{}).value||'fixo'; IA.itens=[]; IA.sobra=[];
-  if(agr==='fixo'){ for(let i=0;i<IA.res.length;i+=n) IA.itens.push({slots:iaMelhor(IA.res.slice(i,i+n),slotCls,n)}); }
-  else if(agr==='num'){ const por={}; IA.res.forEach(p=>{ if(p.num) (por[p.num]=por[p.num]||[]).push(p); else IA.sobra.push(p); });
-    Object.keys(por).map(Number).sort((a,b)=>a-b).forEach(nm=>{ const it={slots:{},num:nm}; por[nm].sort((a,b)=>b.conf-a.conf).forEach(p=>{ const s=Object.keys(slotCls).find(k=>slotCls[k]===p.c); if(s===undefined||it.slots[+s]) IA.sobra.push(p); else it.slots[+s]=p; }); IA.itens.push(it); }); }
-  else { let cur=null; IA.res.forEach(p=>{ const s=Object.keys(slotCls).find(k=>slotCls[k]===p.c); if(s===undefined){ IA.sobra.push(p); return; } const si=+s; if(!cur||cur.slots[si]||si<cur.ultimo){ cur={slots:{},ultimo:-1}; IA.itens.push(cur); } cur.slots[si]=p; cur.ultimo=si; }); } }
-function iaReagrupar(){ if(IA.modo!=='lpt'&&IA.res.length){ iaAgrupar(); iaRender2(); } }
-function iaTrocar(k,s,t){ const it=IA.itens[k], a=it.slots[s], b=it.slots[t]; if(s===t) return; if(b) it.slots[s]=b; else delete it.slots[s]; it.slots[t]=a; iaRenderItens(); }
-function iaRenderItens(){
-  const box=ia$('ia-itens'); if(!box) return; if(IA.modo==='lpt'){ box.innerHTML=''; return; }
-  if(!IA.itens.length&&!IA.sobra.length){ box.innerHTML=''; ia$('ia-acoes').innerHTML=''; return; }
-  const E=iaE(), labs=[...E.cls].filter(c=>c.slot!==undefined).sort((a,b)=>a.slot-b.slot), slotCls=iaSlotCls(), ini=+ia$('ia-ini').value||1, nome=IA.modo==='cava'?'Cava':'Poda';
-  box.innerHTML=IA.itens.map((it,k)=>`<div class="ia-item"><div class="ia-item-h">${nome} ${it.num!=null?it.num:ini+k}</div><div class="ia-slots">`+labs.map(c=>{ const s=c.slot, p=it.slots[s];
-      if(!p) return `<div class="ia-slot vazio"><b>${admEsc(c.nome)}</b>sem foto</div>`;
-      const pr=Math.round(((p.probs&&p.probs[slotCls[s]])||0)*100), cor=pr>=75?'#00a343':(pr>=50?'#e8a317':'#d9534f');
-      return `<div class="ia-slot"><b>${admEsc(c.nome)}</b><img src="${p.src}" alt=""><span class="ia-conf" style="background:${cor}">${pr}%</span>${p.leitura?`<div style="font-size:10px;margin-top:3px;opacity:.8">${admEsc(p.leitura)}</div>`:''}<select onchange="iaTrocar(${k},${s},+this.value)">`+labs.map(x=>`<option value="${x.slot}" ${x.slot===s?'selected':''}>${admEsc(x.nome)}</option>`).join('')+`</select></div>`; }).join('')+`</div></div>`).join('')
-    +(IA.sobra.length?`<div class="ia-item"><div class="ia-item-h" style="color:#d9534f">Não encaixaram (${IA.sobra.length})</div><div class="ia-slots">${IA.sobra.map(p=>`<div class="ia-slot"><img src="${p.src}" alt=""><span>${admEsc(p.nome)}</span></div>`).join('')}</div></div>`:'');
-  ia$('ia-acoes').innerHTML=`<button class="lp-b" onclick="iaAprenderOrg()">🎓 Aprender com esta organização</button><button class="lp-b pri" onclick="iaEnviarAba()">📤 Enviar para a aba ${IA_MODOS[IA.modo].nome}</button>`; }
-async function iaAprenderOrg(){ const slotCls=iaSlotCls(); let n=0;
-  try{ for(const it of IA.itens){ for(const s in it.slots){ if(!slotCls[s]) continue; const p=it.slots[s]; if(!p.v){ iaStatus('Aprendendo '+(n+1)+'...'); p.v=await IA.emb(p.src); } iaAddEx(slotCls[s],p.v); n++; } } }catch(e){ iaStatus('❌ '+e.message); return; }
-  if(!n) return; iaSalvar(); iaStatus('✅ A IA local aprendeu com '+n+' foto(s)'); iaRender(); showToast('✅ A IA aprendeu com '+n+' foto(s)'); }
-function iaEnviarAba(){ const m=IA.modo, ini=+ia$('ia-ini').value||1; if(!S[m]) S[m]={}; let n=0;
-  let total=0; IA.itens.forEach((it,k)=>{ const idx=it.num!=null?it.num:ini+k; total=Math.max(total,idx); for(const s in it.slots){ const p=it.slots[s]; S[m][`${m}_${idx}_${s}`]={d:p.src,n:p.nome}; n++; } });
-  const q=document.getElementById(m+'-qtd'); if(q&&(+q.value||0)<total) q.value=total; onQtdChange(m);
-  showToast('✅ '+n+' foto(s) enviadas para '+IA_MODOS[m].nome); goTo(m); }
+
+/* ===== RELATÓRIO DIÁRIO (apontamento + postes AT/BT) ===== */
+const RD_MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const RD_DS=['D','S','T','Q','Q','S','S'];
+const RD_PADRAO=()=>({ver:0,
+  planilhas:[{id:'jac',nome:'Jacobina',sufixo:'JAC',domingo:false},{id:'jac_man',nome:'Manutenção JAC',sufixo:'JAC',domingo:false},{id:'irc',nome:'Irecê',sufixo:'IRC',domingo:false},{id:'srr_fsa',nome:'SRR / FSA',sufixo:'',domingo:true},{id:'srr_fsa_man',nome:'Manutenção SRR/FSA',sufixo:'',domingo:true}],
+  codigos:[{k:'X',desc:'Trabalhou',cor:'#00a343',conta:true},{k:'MAN',desc:'Manutenção',cor:'#e8a317',conta:false},{k:'DES',desc:'Deslocamento',cor:'#4a7fb5',conta:false},{k:'CHU',desc:'Chuva',cor:'#5b6c9b',conta:false},{k:'DEV',desc:'Devolução',cor:'#9b59b6',conta:false},{k:'SAQ',desc:'Saque',cor:'#d9534f',conta:false},{k:'OFC',desc:'Oficina',cor:'#8d6e63',conta:false}],
+  meta:{dia:3,excelente:60,meta:50,bom:30}});
+let RD={cfg:null,dados:{},pid:'jac',ano:new Date().getFullYear(),mes:new Date().getMonth()+1,view:'planilha',pincel:'X',pintando:null,pronto:false,sel:{}};
+const rd$=id=>document.getElementById(id);
+const rdKey=(pid,a,m)=>pid+'_'+a+'-'+String(m).padStart(2,'0');
+const rdDiasMes=(a,m)=>new Date(a,m,0).getDate();
+const rdPlan=()=>RD.cfg.planilhas.find(x=>x.id===RD.pid)||RD.cfg.planilhas[0];
+const rdMesAtual=()=>RD.dados[rdKey(RD.pid,RD.ano,RD.mes)]||null;
+const rdCod=k=>RD.cfg.codigos.find(c=>c.k===k);
+const rdCor=k=>(rdCod(k)||{}).cor||'#888';
+const rdN=x=>Math.max(0,Math.round(+x||0));
+const rdFmt=(n,d=0)=>Number(n).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const rdId=()=>'e'+Math.random().toString(36).slice(2,8);
+/* --- armazenamento: neste navegador + banco de dados (Firestore) --- */
+function rdLocal(){ try{ localStorage.setItem('mariua_rdo',JSON.stringify({cfg:RD.cfg,dados:RD.dados})); }catch(e){ showToast('⚠️ Sem espaço para salvar neste navegador'); } }
+function rdMsg(t){ const e=rd$('rd-save'); if(e) e.textContent=t; }
+let RD_T={};
+function rdSalvar(k){ const m=RD.dados[k]; if(m) m.ver=Date.now(); rdLocal(); clearTimeout(RD_T[k]); rdMsg('Salvando...');
+  RD_T[k]=setTimeout(()=>{ if(!window._fbReady){ rdMsg('⚠️ Salvo só neste navegador (sem banco)'); return; }
+    const alvo=m?firebase.firestore().collection('rdo').doc(k).set(m):firebase.firestore().collection('rdo').doc(k).delete();
+    alvo.then(()=>rdMsg('☁️ Salvo no banco às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}))).catch(e=>rdMsg('⚠️ Erro ao salvar no banco: '+e.message)); },700); }
+function rdSalvarCfg(){ RD.cfg.ver=Date.now(); rdLocal(); if(window._fbReady) firebase.firestore().collection('rdo_config').doc('geral').set(RD.cfg).then(()=>rdMsg('☁️ Configuração salva')).catch(e=>rdMsg('⚠️ '+e.message)); else rdMsg('⚠️ Salvo só neste navegador (sem banco)'); }
+async function rdoInit(){
+  if(!RD.pronto){ RD.pronto=true; try{ const l=JSON.parse(localStorage.getItem('mariua_rdo')||'null'); if(l){ RD.cfg=l.cfg; RD.dados=l.dados||{}; } }catch(e){} if(!RD.cfg||!RD.cfg.planilhas) RD.cfg=RD_PADRAO(); }
+  rdRender();
+  if(window._fbReady&&!window._rdFb){ window._rdFb=1; try{ const c=await firebase.firestore().collection('rdo_config').doc('geral').get(); if(c.exists&&(c.data().ver||0)>(RD.cfg.ver||0)) RD.cfg=c.data();
+      const sn=await firebase.firestore().collection('rdo').get(); sn.forEach(d=>{ const x=d.data(), l=RD.dados[d.id]; if(!l||(x.ver||0)>(l.ver||0)) RD.dados[d.id]=x; }); rdLocal(); rdRender(); rdMsg('☁️ Conectado ao banco'); }catch(e){ console.warn(e); rdMsg('⚠️ Banco indisponível: '+e.message); } } }
+/* --- navegação --- */
+function rdSelPlan(id){ RD.pid=id; rdRender(); }
+function rdIr(a,m){ RD.ano=a; RD.mes=m; rdRender(); }
+function rdMover(d){ let m=RD.mes+d, a=RD.ano; if(m<1){ m=12; a--; } if(m>12){ m=1; a++; } rdIr(a,m); }
+function rdView(v){ RD.view=v; rdRender(); }
+function rdMesesDe(pid){ return Object.values(RD.dados).filter(x=>x&&x.pid===pid).sort((a,b)=>(b.ano-a.ano)||(b.mes-a.mes)); }
+/* --- cálculos --- */
+function rdTotEq(e){ return rdN(e.at)+rdN(e.bt); }
+function rdConta(k){ const c=rdCod(k); return !!(c&&c.conta); }
+function rdAcMes(m){ const sd=Object.values(m.dia||{}).reduce((a,b)=>a+rdN(b),0); if(sd>0) return sd; return m.equipe.reduce((a,e)=>a+rdTotEq(e),0); }
+function rdEquipesDia(m,d){ return m.equipe.filter(e=>rdConta(e.m[d])).length; }
+function rdCalc(m,pl){
+  const dm=rdDiasMes(m.ano,m.mes), diasCom=[]; let eqDias=0;
+  for(let d=1;d<=dm;d++){ const n=rdEquipesDia(m,d); eqDias+=n; if(n>0||rdN((m.dia||{})[d])>0) diasCom.push(d); }
+  const tot=rdAcMes(m), nEq=m.equipe.length, dias=diasCom.length, meta=+RD.cfg.meta.dia||3;
+  const mediaEq=tot/(eqDias||(dias*nEq)||1), acAno=rdMesesDe(m.pid).filter(x=>x.ano===m.ano).reduce((a,x)=>a+rdAcMes(x),0);
+  const suf=pl.sufixo;
+  const barras=m.equipe.map(e=>({nome:(suf&&!String(e.nome).includes('-'))?e.nome+'-'+suf:e.nome,v:rdTotEq(e),marcas:Object.keys(e.m).length})).filter(b=>b.v>0||b.marcas>0).sort((a,b)=>b.v-a.v);
+  const dow1=new Date(m.ano,m.mes-1,1).getDay(), sem={};
+  for(let d=1;d<=dm;d++){ const w=Math.floor((d+dow1-1)/7)+1; const o=sem[w]||(sem[w]={n:w,postes:0,eqdias:0,tem:false}); o.postes+=rdN((m.dia||{})[d]); o.eqdias+=rdEquipesDia(m,d); if(rdEquipesDia(m,d)>0||rdN((m.dia||{})[d])>0) o.tem=true; }
+  const semanas=Object.values(sem).filter(o=>o.tem).map(o=>{ const man=(m.metaSem||{})[o.n]; o.meta=(man!==undefined&&man!=='')?rdN(man):Math.round(o.eqdias*meta); o.ef=o.meta?o.postes/o.meta*100:null; return o; });
+  return {tot,dias,eqDias,nEq,mediaEq,pct:mediaEq/meta*100,mediaDia:tot/(dias||1),acAno,barras,semanas,somaDia:Object.values(m.dia||{}).reduce((a,b)=>a+rdN(b),0),somaEq:m.equipe.reduce((a,e)=>a+rdTotEq(e),0)}; }
+/* --- criação / exclusão de meses --- */
+function rdNovoMesObj(pid,a,m,copiar){ const o={pid,ano:a,mes:m,ver:Date.now(),equipe:[],dia:{},metaSem:{}};
+  if(copiar){ const ant=rdMesesDe(pid).filter(x=>(x.ano*12+x.mes)<(a*12+m))[0]; if(ant) o.equipe=ant.equipe.map(e=>({id:rdId(),nome:e.nome,m:{},at:0,bt:0})); } return o; }
+function rdCriar(copiar){ const k=rdKey(RD.pid,RD.ano,RD.mes); RD.dados[k]=rdNovoMesObj(RD.pid,RD.ano,RD.mes,copiar); rdSalvar(k); rdRender(); }
+function rdNovoMes(){ const hoje=RD.ano+'-'+String(RD.mes).padStart(2,'0');
+  tnModal(`<h3>➕ Novo mês</h3><div style="font-size:13px;margin-bottom:8px">Escolha o mês e o ano. Os encarregados do último mês salvo são copiados (sem marcações).</div><input type="month" id="rd-nm" class="rd-in" value="${hoje}"><div style="margin-top:12px"><button class="tn2-b g" onclick="rdNovoMesOk()">Criar</button></div>`); }
+function rdNovoMesOk(){ const v=rd$('rd-nm').value; if(!v) return; const [a,m]=v.split('-').map(Number); document.querySelector('.tn2-modal').remove(); RD.ano=a; RD.mes=m;
+  if(!rdMesAtual()){ const k=rdKey(RD.pid,a,m); RD.dados[k]=rdNovoMesObj(RD.pid,a,m,true); rdSalvar(k); } rdRender(); }
+function rdExcluirMes(){ const k=rdKey(RD.pid,RD.ano,RD.mes); if(!RD.dados[k]||!confirm('Excluir '+RD_MESES[RD.mes-1]+'/'+RD.ano+' de "'+rdPlan().nome+'"? Isso apaga os dados do banco.')) return; delete RD.dados[k]; rdSalvar(k); rdRender(); }
+/* --- edição da planilha --- */
+function rdDias(pl,m){ const dm=rdDiasMes(RD.ano,RD.mes), out=[]; for(let d=1;d<=dm;d++){ const dow=new Date(RD.ano,RD.mes-1,d).getDay(); if(dow===0&&!pl.domingo&&!(m&&(rdN((m.dia||{})[d])>0||m.equipe.some(e=>e.m[d])))) continue; out.push({d,dow}); } return out; }
+function rdPincel(k){ RD.pincel=k; rdRenderChips(); }
+function rdPintar(td,modo){ const m=rdMesAtual(); if(!m) return; const r=+td.dataset.r, d=td.dataset.d, e=m.equipe[r], cur=e.m[d]||'', novo=modo==='limpar'?'':RD.pincel; if(novo===cur) return;
+  if(novo) e.m[d]=novo; else delete e.m[d]; td.textContent=novo; td.style.setProperty('--c',rdCor(novo)); td.classList.toggle('v',!!novo); rdTotais(); rdSalvar(rdKey(RD.pid,RD.ano,RD.mes)); }
+function rdTotais(){ const m=rdMesAtual(); if(!m) return; let sa=0,sb=0;
+  m.equipe.forEach((e,r)=>{ const dias=Object.values(e.m).filter(rdConta).length, a=rd$('rd-dias-'+r), t=rd$('rd-tot-'+r); if(a) a.textContent=dias||''; if(t) t.textContent=rdTotEq(e); sa+=rdN(e.at); sb+=rdN(e.bt); });
+  const f=(id,v)=>{ const x=rd$(id); if(x) x.textContent=v; }; f('rd-f-at',sa); f('rd-f-bt',sb); f('rd-f-tot',sa+sb);
+  rdDias(rdPlan(),m).forEach(x=>f('rd-eq-'+x.d,rdEquipesDia(m,x.d)||'')); }
+function rdSet(r,campo,v){ const m=rdMesAtual(); if(campo==='nome') m.equipe[r].nome=String(v).toUpperCase().trim(); else m.equipe[r][campo]=rdN(v); rdSalvar(rdKey(RD.pid,RD.ano,RD.mes)); if(campo!=='nome'){ rdTotais(); } }
+function rdSetDia(d,v){ const m=rdMesAtual(); if(v===''||rdN(v)===0) delete m.dia[d]; else m.dia[d]=rdN(v); rdSalvar(rdKey(RD.pid,RD.ano,RD.mes)); }
+function rdAddEq(){ const m=rdMesAtual(), i=rd$('rd-novo'); const n=(i.value||'').toUpperCase().trim(); if(!n){ i.focus(); return; } m.equipe.push({id:rdId(),nome:n,m:{},at:0,bt:0}); rdSalvar(rdKey(RD.pid,RD.ano,RD.mes)); rdRender(); setTimeout(()=>{ const x=rd$('rd-novo'); if(x) x.focus(); },50); }
+function rdDelEq(r){ const m=rdMesAtual(); if(!confirm('Remover "'+m.equipe[r].nome+'" deste mês?')) return; m.equipe.splice(r,1); rdSalvar(rdKey(RD.pid,RD.ano,RD.mes)); rdRender(); }
+function rdMoverEq(r,d){ const m=rdMesAtual(), j=r+d; if(j<0||j>=m.equipe.length) return; [m.equipe[r],m.equipe[j]]=[m.equipe[j],m.equipe[r]]; rdSalvar(rdKey(RD.pid,RD.ano,RD.mes)); rdRender(); }
+/* --- abreviações e planilhas (modais) --- */
+function rdModalCodigos(){ const lin=(c,i)=>`<div style="display:grid;grid-template-columns:70px 1fr 44px 70px 28px;gap:6px;margin-bottom:6px;align-items:center"><input class="rd-in" id="cd-k${i}" value="${admEsc(c.k)}" maxlength="5" style="text-transform:uppercase"><input class="rd-in" id="cd-d${i}" value="${admEsc(c.desc)}" placeholder="Significado"><input type="color" id="cd-c${i}" value="${c.cor||'#888888'}" style="width:40px;height:30px;border:none"><label style="font-size:11px"><input type="checkbox" id="cd-n${i}" ${c.conta?'checked':''}> conta dia</label><button class="tn2-b" style="padding:2px 6px" onclick="this.parentNode.remove()">✕</button></div>`;
+  window._cdN=RD.cfg.codigos.length; tnModal(`<h3>⚙️ Abreviações</h3><div style="font-size:12px;color:#6b7c86;margin-bottom:8px">"conta dia" = esse código conta como dia trabalhado nos cálculos do painel (o X já conta).</div><div id="cd-lista">${RD.cfg.codigos.map(lin).join('')}</div><button class="tn2-b" onclick="rdCodNovo()">+ Nova abreviação</button> <button class="tn2-b g" onclick="rdCodSalvar()">💾 Salvar</button>`); window._cdLin=lin; }
+function rdCodNovo(){ const i=window._cdN++; rd$('cd-lista').insertAdjacentHTML('beforeend',window._cdLin({k:'',desc:'',cor:'#888888',conta:false},i)); }
+function rdCodSalvar(){ const lista=[]; for(let i=0;i<window._cdN;i++){ const k=rd$('cd-k'+i); if(!k) continue; const kk=k.value.trim().toUpperCase(); if(!kk||lista.some(x=>x.k===kk)) continue; lista.push({k:kk,desc:rd$('cd-d'+i).value.trim(),cor:rd$('cd-c'+i).value,conta:rd$('cd-n'+i).checked}); }
+  if(!lista.some(x=>x.k==='X')) lista.unshift({k:'X',desc:'Trabalhou',cor:'#00a343',conta:true}); RD.cfg.codigos=lista; if(!rdCod(RD.pincel)&&RD.pincel!=='__apagar') RD.pincel='X'; document.querySelector('.tn2-modal').remove(); rdSalvarCfg(); rdRender(); }
+function rdModalPlanilhas(){ const lin=(p,i)=>`<div style="display:grid;grid-template-columns:1fr 70px 90px 28px;gap:6px;margin-bottom:6px;align-items:center"><input type="hidden" id="pl-i${i}" value="${p.id}"><input class="rd-in" id="pl-n${i}" value="${admEsc(p.nome)}"><input class="rd-in" id="pl-s${i}" value="${admEsc(p.sufixo||'')}" placeholder="IRC" maxlength="8" title="Sufixo no gráfico (ex.: IRC → ALEX-IRC)"><label style="font-size:11px"><input type="checkbox" id="pl-d${i}" ${p.domingo?'checked':''}> com domingos</label><button class="tn2-b" style="padding:2px 6px" onclick="this.parentNode.remove()">✕</button></div>`;
+  window._plN=RD.cfg.planilhas.length; window._plLin=lin; tnModal(`<h3>⚙️ Planilhas</h3><div style="font-size:12px;color:#6b7c86;margin-bottom:8px">Nome · sufixo no gráfico · mostrar domingos. Remover uma planilha só a esconde: os meses dela continuam no banco.</div><div id="pl-lista">${RD.cfg.planilhas.map(lin).join('')}</div><button class="tn2-b" onclick="rdPlNova()">+ Nova planilha</button> <button class="tn2-b g" onclick="rdPlSalvar()">💾 Salvar</button>`); }
+function rdPlNova(){ const i=window._plN++; rd$('pl-lista').insertAdjacentHTML('beforeend',window._plLin({id:'p'+Math.random().toString(36).slice(2,6),nome:'',sufixo:'',domingo:true},i)); }
+function rdPlSalvar(){ const l=[]; for(let i=0;i<window._plN;i++){ const n=rd$('pl-n'+i); if(!n||!n.value.trim()) continue; l.push({id:rd$('pl-i'+i).value,nome:n.value.trim(),sufixo:rd$('pl-s'+i).value.trim().toUpperCase(),domingo:rd$('pl-d'+i).checked}); }
+  if(!l.length){ showToast('Deixe pelo menos uma planilha'); return; } RD.cfg.planilhas=l; if(!l.some(x=>x.id===RD.pid)) RD.pid=l[0].id; document.querySelector('.tn2-modal').remove(); rdSalvarCfg(); rdRender(); }
+/* --- meta / faixas do painel --- */
+function rdCfgMeta(campo,v){ RD.cfg.meta[campo]=Math.max(0,+v||0); rdSalvarCfg(); rdRender(); }
+function rdMetaSem(w,v){ const m=rdMesAtual(); m.metaSem=m.metaSem||{}; if(v===''||isNaN(+v)) delete m.metaSem[w]; else m.metaSem[w]=rdN(v); rdSalvar(rdKey(RD.pid,RD.ano,RD.mes)); rdRender(); }
+/* --- desenho --- */
+function rdRender(){
+  if(!RD.cfg) return; const pl=rdPlan(); RD.pid=pl.id;
+  rd$('rd-pills').innerHTML=RD.cfg.planilhas.map(p=>`<button class="rd-pill ${p.id===RD.pid?'on':''}" onclick="rdSelPlan('${p.id}')">${admEsc(p.nome)}</button>`).join('')+`<button class="rd-pill" onclick="rdModalPlanilhas()" title="Editar planilhas">⚙️</button>`;
+  const meses=rdMesesDe(RD.pid), atualK=rdKey(RD.pid,RD.ano,RD.mes), temAtual=!!RD.dados[atualK];
+  const opts=[...meses.map(x=>({a:x.ano,m:x.mes,txt:RD_MESES[x.mes-1]+'/'+x.ano+' · '+x.equipe.length+' enc. · '+rdAcMes(x)+' postes'}))]; if(!temAtual) opts.unshift({a:RD.ano,m:RD.mes,txt:RD_MESES[RD.mes-1]+'/'+RD.ano+' · (sem dados)'});
+  rd$('rd-bar').innerHTML=`<button class="lp-b" onclick="rdMover(-1)">◀</button><select onchange="const v=this.value.split('-');rdIr(+v[0],+v[1])">${opts.map(o=>`<option value="${o.a}-${o.m}" ${o.a===RD.ano&&o.m===RD.mes?'selected':''}>${o.txt}</option>`).join('')}</select><button class="lp-b" onclick="rdMover(1)">▶</button><button class="lp-b" onclick="rdNovoMes()">➕ Novo mês</button><span class="rd-sep"></span>
+    <button class="rd-pill ${RD.view==='planilha'?'on':''}" onclick="rdView('planilha')">📝 Planilha</button><button class="rd-pill ${RD.view==='painel'?'on':''}" onclick="rdView('painel')">📊 Painel</button><span class="rd-sep"></span>
+    <button class="lp-b" onclick="rd$('rd-file').click()" title="Traz os dados do seu Excel para o site">📥 Importar Excel</button>${temAtual?'<button class="lp-b" onclick="rdExcluirMes()">🗑 Excluir mês</button>':''}`;
+  const m=rdMesAtual();
+  if(!m) rd$('rd-corpo').innerHTML=`<div class="rd-vazio"><div style="font-size:16px;font-weight:800;margin-bottom:6px">${RD_MESES[RD.mes-1]}/${RD.ano} ainda não tem dados em "${admEsc(pl.nome)}"</div><div style="margin-bottom:12px;font-size:13px;opacity:.8">Comece copiando os encarregados do último mês salvo ou em branco.</div><button class="lp-b pri" onclick="rdCriar(true)">📋 Copiar encarregados do mês anterior</button> <button class="lp-b" onclick="rdCriar(false)">➕ Começar em branco</button></div>`;
+  else if(RD.view==='painel') rdRenderPainel(m,pl); else rdRenderPlanilha(m,pl);
+  rdRenderMeses(); }
+function rdRenderChips(){ const e=rd$('rd-chips'); if(!e) return; e.innerHTML=RD.cfg.codigos.map(c=>`<button class="rd-chip ${RD.pincel===c.k?'on':''}" style="--c:${c.cor}" onclick="rdPincel('${c.k}')" title="${admEsc(c.desc)}">${admEsc(c.k)}<small>${admEsc(c.desc)}</small></button>`).join('')+`<button class="rd-chip ${RD.pincel==='__apagar'?'on':''}" style="--c:#777" onclick="rdPincel('__apagar')">⌫ Apagar</button><button class="lp-b" style="padding:4px 10px" onclick="rdModalCodigos()">⚙️ Abreviações</button>`; }
+function rdRenderPlanilha(m,pl){
+  const dias=rdDias(pl,m), sab=x=>x.dow===6, cel=(x,r,e)=>{ const v=e.m[x.d]||''; return `<td class="c ${v?'v':''} ${sab(x)?'sab':''} ${x.dow===0?'dom':''}" data-r="${r}" data-d="${x.d}" style="--c:${rdCor(v)}">${admEsc(v)}</td>`; };
+  const tr=m.equipe.map((e,r)=>`<tr><td class="nm"><button onclick="rdMoverEq(${r},-1)" title="Subir">▲</button><button onclick="rdMoverEq(${r},1)" title="Descer">▼</button><input value="${admEsc(e.nome)}" onchange="rdSet(${r},'nome',this.value)"><button onclick="rdDelEq(${r})" title="Remover">🗑</button></td>${dias.map(x=>cel(x,r,e)).join('')}<td class="tot" id="rd-dias-${r}">${Object.values(e.m).filter(rdConta).length||''}</td><td class="num"><input type="number" min="0" value="${rdN(e.at)}" onchange="rdSet(${r},'at',this.value)"></td><td class="num"><input type="number" min="0" value="${rdN(e.bt)}" onchange="rdSet(${r},'bt',this.value)"></td><td class="tot" id="rd-tot-${r}">${rdTotEq(e)}</td></tr>`).join('');
+  const sa=m.equipe.reduce((a,e)=>a+rdN(e.at),0), sb=m.equipe.reduce((a,e)=>a+rdN(e.bt),0), c=rdCalc(m,pl);
+  rd$('rd-corpo').innerHTML=`<div class="rd-chips" id="rd-chips"></div>
+    <div class="rd-aviso" style="margin:0 0 8px;background:rgba(0,163,67,.12);border-color:#00a343">💡 Escolha uma abreviação acima e <b>clique ou arraste</b> sobre os dias. Clicar de novo no mesmo dia apaga. Os sábados ficam em amarelo.</div>
+    <div class="rd-grid-wrap"><table class="rd" id="rd-tab"><thead><tr><th class="nm">${RD_MESES[RD.mes-1].toUpperCase()} ${RD.ano}</th>${dias.map(x=>`<th class="${sab(x)?'sab':''} ${x.dow===0?'dom':''}">${x.d}<small>${RD_DS[x.dow]}</small></th>`).join('')}<th>DIAS</th><th>AT</th><th>BT</th><th>TOTAL</th></tr></thead><tbody>${tr}</tbody>
+    <tfoot><tr><th class="nm" style="font-size:11px">EQUIPES NO DIA</th>${dias.map(x=>`<td id="rd-eq-${x.d}">${rdEquipesDia(m,x.d)||''}</td>`).join('')}<td></td><td id="rd-f-at">${sa}</td><td id="rd-f-bt">${sb}</td><td id="rd-f-tot" class="tot">${sa+sb}</td></tr>
+    <tr><th class="nm" style="font-size:11px">POSTES DO DIA</th>${dias.map(x=>`<td><input type="number" min="0" value="${rdN((m.dia||{})[x.d])||''}" onchange="rdSetDia(${x.d},this.value)"></td>`).join('')}<td colspan="4" style="font-size:11px">soma: <b>${c.somaDia}</b></td></tr></tfoot></table></div>
+    <div class="rd-bar" style="margin-top:10px"><input class="rd-in" id="rd-novo" placeholder="Nome do encarregado" style="text-transform:uppercase" onkeydown="if(event.key==='Enter')rdAddEq()"><button class="lp-b pri" onclick="rdAddEq()">➕ Adicionar encarregado</button></div>
+    ${(c.somaEq>0||c.somaDia>0)?`<div class="rd-save" style="margin-top:8px">ℹ️ Soma AT+BT dos encarregados: <b>${c.somaEq}</b> · Soma dos postes do dia: <b>${c.somaDia}</b></div>`:''}`;
+  rdRenderChips(); }
+document.addEventListener('mousedown',ev=>{ const td=ev.target.closest&&ev.target.closest('table.rd td.c'); if(!td||ev.button!==0) return; ev.preventDefault(); const m=rdMesAtual(); if(!m) return; const cur=m.equipe[+td.dataset.r].m[td.dataset.d]||''; RD.pintando=(RD.pincel==='__apagar'||cur===RD.pincel)?'limpar':'pintar'; rdPintar(td,RD.pintando); });
+document.addEventListener('mouseover',ev=>{ if(!RD.pintando) return; const td=ev.target.closest&&ev.target.closest('table.rd td.c'); if(td) rdPintar(td,RD.pintando); });
+document.addEventListener('mouseup',()=>{ RD.pintando=null; });
+/* --- painel (mesmo layout do Power BI) --- */
+function rdSvgBarras(c){
+  const W=1000,H=340,pl=70,pt=40,pb=88,n=c.barras.length||1, M=RD.cfg.meta, max=Math.max(M.excelente,...c.barras.map(b=>b.v),1)*1.12, bw=(W-pl*2)/n, cor=v=>v>=M.excelente?'#007a7f':(v>=M.meta?'#0a9ba0':(v>=M.bom?'#f2e600':'#f58b3a'));
+  let o=`<svg class="rd-svg" viewBox="0 0 ${W} ${H}"><g font-size="11">`+[['Excelente '+M.excelente,'#1f4e79'],['Meta '+M.meta+' - '+(M.excelente-1),'#2e7d5b'],['Bom '+M.bom+' - '+(M.meta-1),'#e0d200'],['Atenção 0 - '+(M.bom-1),'#d9001b']].map(([t,cl],i)=>`<text x="${W-430+i*108}" y="16" font-size="11">${t}</text><line x1="${W-430+i*108}" x2="${W-430+i*108+92}" y1="22" y2="22" stroke="${cl}" stroke-width="2"/>`).join('')+`<text x="${W-470}" y="16" font-size="12" text-anchor="end">Expectativa Mensal</text></g>`;
+  c.barras.forEach((b,i)=>{ const h=(H-pt-pb)*b.v/max, x=pl+i*bw+bw*.11, y=H-pb-h; o+=`<rect x="${x}" y="${y}" width="${bw*.78}" height="${Math.max(h,1)}" fill="${cor(b.v)}" rx="1"/><text x="${x+bw*.39}" y="${y-6}" font-size="13" text-anchor="middle">${b.v}</text><text transform="translate(${x+bw*.5},${H-pb+14}) rotate(-35)" font-size="11" text-anchor="end">${admEsc(b.nome)}</text>`; });
+  return o+'</svg>'; }
+function rdSvgSemanas(c,m,pl){
+  const W=1000,H=250,pt=34,pb=56,n=c.semanas.length; if(!n) return '<div style="padding:20px;text-align:center;opacity:.7;font-size:13px">Preencha a linha <b>POSTES DO DIA</b> na aba Planilha para ver o resumo por semana.</div>';
+  const max=Math.max(...c.semanas.map(s=>Math.max(s.postes,s.meta||0)),1)*1.2, gw=(W-80)/n, base=H-pb, hh=H-pt-pb, pts=[];
+  let o=`<svg class="rd-svg" viewBox="0 0 ${W} ${H}"><g font-size="12" font-weight="700"><rect x="${W/2-215}" y="6" width="12" height="12" fill="#0a9ba0" rx="6"/><text x="${W/2-198}" y="16">Postes Implantados</text><rect x="${W/2-45}" y="6" width="12" height="12" fill="#7ac8cc" rx="6"/><text x="${W/2-28}" y="16">% Eficiência</text><rect x="${W/2+75}" y="6" width="12" height="12" fill="#f58b3a" rx="6"/><text x="${W/2+92}" y="16">Meta de Postes (semana)</text></g>`;
+  c.semanas.forEach((s,i)=>{ const cx=40+i*gw+gw/2, bwid=gw*.34, h=hh*s.postes/max, x=cx-bwid/2, y=base-h, cy=base-hh*(s.meta||0)/max; pts.push([cx,cy,s]); const dentro=Math.abs(cy-(y-14))<22&&h>=24;
+    o+=`<rect x="${x}" y="${y}" width="${bwid}" height="${Math.max(h,1)}" fill="#0a9ba0"/><text x="${x+bwid/2}" y="${dentro?y+18:y-8}" font-size="13" font-weight="800" text-anchor="middle" ${dentro?'style="fill:#fff"':''}>${s.postes}</text><line x1="${x+bwid}" x2="${x+bwid+gw*.3}" y1="${base}" y2="${base}" stroke="#7ac8cc" stroke-width="2"/><text x="${x+bwid+gw*.15}" y="${base-8}" font-size="12" text-anchor="middle" fill="#555">${s.ef==null?'':rdFmt(s.ef,1)+'%'}</text><text x="${cx}" y="${base+20}" font-size="12" text-anchor="middle">${s.n}</text>`; });
+  o+=`<polyline fill="none" stroke="#f58b3a" stroke-width="3" points="${pts.map(p=>p[0]+','+p[1]).join(' ')}"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#f58b3a"/><rect x="${p[0]-17}" y="${p[1]-26}" width="34" height="18" rx="4" fill="#fff3e6"/><text x="${p[0]}" y="${p[1]-13}" font-size="12" font-weight="700" fill="#f58b3a" text-anchor="middle">${p[2].meta}</text>`).join('');
+  return o+`<text x="${W/2}" y="${base+36}" font-size="12" text-anchor="middle">${RD_MESES[RD.mes-1].slice(0,3)}</text><text x="${W/2}" y="${base+50}" font-size="11" text-anchor="middle" opacity=".7">${admEsc(pl.nome.toUpperCase())}</text></svg>`; }
+function rdRenderPainel(m,pl){
+  const c=rdCalc(m,pl), M=RD.cfg.meta;
+  rd$('rd-corpo').innerHTML=`<div class="rd-pn"><div class="rd-head"><div class="rd-ttl">Implantação de Postes<small>${admEsc(pl.nome.toUpperCase())} · ${RD_MESES[RD.mes-1]}/${RD.ano}</small></div><div class="rd-barra"></div>
+    <div class="rd-kpis"><div class="rd-kpi"><b>Média por equipe</b><span><i>${rdFmt(c.pct,1)}%</i>${rdFmt(c.mediaEq,2)}</span></div><div class="rd-kpi"><b>Qtd. de dias</b><span>${c.dias}</span></div><div class="rd-kpi"><b>Média por dias úteis</b><span>${rdFmt(c.mediaDia,2)}</span></div><div class="rd-kpi"><b>Ac. do mês</b><span>${rdFmt(c.tot)}</span></div><div class="rd-kpi"><b>Ac. do ano</b><span>${rdFmt(c.acAno)}</span></div></div></div>
+    <div class="rd-card"><h4>Resumo mensal x colaborador</h4>${c.barras.length?rdSvgBarras(c):'<div style="padding:20px;text-align:center;opacity:.7;font-size:13px">Preencha AT e BT dos encarregados na aba Planilha.</div>'}</div>
+    <div class="rd-card"><h4>Resumo x semanas</h4>${rdSvgSemanas(c,m,pl)}
+      ${c.semanas.length?`<div class="rd-cfg">Meta da semana (opcional, para sobrescrever o cálculo): ${c.semanas.map(s=>`<label>Sem. ${s.n} <input type="number" min="0" value="${(m.metaSem||{})[s.n]??''}" placeholder="${Math.round(s.eqdias*(+M.dia||3))}" onchange="rdMetaSem(${s.n},this.value)"></label>`).join('')}</div>`:''}</div>
+    <div class="rd-cfg"><span>⚙️ Meta por equipe por dia: <input type="number" min="0" step="0.5" value="${M.dia}" onchange="rdCfgMeta('dia',this.value)"></span><span>Faixas do mês — Excelente ≥ <input type="number" value="${M.excelente}" onchange="rdCfgMeta('excelente',this.value)"> Meta ≥ <input type="number" value="${M.meta}" onchange="rdCfgMeta('meta',this.value)"> Bom ≥ <input type="number" value="${M.bom}" onchange="rdCfgMeta('bom',this.value)"></span></div></div>`; }
+function rdRenderMeses(){
+  const e=rd$('rd-meses'); if(!e) return; let h='<div class="lp-h">🗂 Meses salvos <span class="lp-sub">clique para abrir</span></div>', alg=false;
+  RD.cfg.planilhas.forEach(p=>{ const ms=rdMesesDe(p.id); if(!ms.length) return; alg=true; h+=`<div style="margin:8px 0 4px;font-size:12px;font-weight:800;color:#00a343">${admEsc(p.nome)}</div><div class="rd-mini">`+ms.map(x=>`<button class="rd-mesbtn ${p.id===RD.pid&&x.ano===RD.ano&&x.mes===RD.mes?'on':''}" onclick="RD.pid='${p.id}';rdIr(${x.ano},${x.mes})">${RD_MESES[x.mes-1].slice(0,3)}/${x.ano}<br><small>${rdAcMes(x)} postes</small></button>`).join('')+'</div>'; });
+  e.innerHTML=alg?h:h+'<div style="font-size:13px;opacity:.7">Nenhum mês salvo ainda. Crie um mês ou importe o seu Excel.</div>'; }
+/* --- importar o Excel (SheetJS, carregado só quando precisa) --- */
+function rdXlsx(){ return new Promise((res,rej)=>{ if(window.XLSX) return res(); const sc=document.createElement('script'); sc.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; sc.onload=res; sc.onerror=()=>rej(new Error('Não consegui baixar o leitor de Excel. Verifique a internet.')); document.head.appendChild(sc); }); }
+const rdNorm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const RD_MN={JANEIRO:1,FEVEREIRO:2,MARCO:3,ABRIL:4,MAIO:5,JUNHO:6,JULHO:7,AGOSTO:8,SETEMBRO:9,OUTUBRO:10,NOVEMBRO:11,DEZEMBRO:12};
+function rdLerAba(rows){
+  let h=-1, mes=null; for(let r=0;r<Math.min(rows.length,12);r++){ const a=rows[r]&&rows[r][0]; if(typeof a==='string'){ const k=rdNorm(a).toUpperCase(); if(RD_MN[k]){ h=r; mes=RD_MN[k]; break; } } }
+  if(h<0) return null; const cab=rows[h], diaCol={}; let atC=-1, btC=-1;
+  cab.forEach((v,c)=>{ if(c===0) return; if(typeof v==='number'&&v>=1&&v<=31&&atC<0) diaCol[c]=v; const t=typeof v==='string'?v.trim().toUpperCase():''; if(t==='AT'&&atC<0) atC=c; if(t==='BT'&&btC<0) btC=c; });
+  const equipe=[]; for(let r=h+1;r<Math.min(rows.length,h+60);r++){ const row=rows[r]||[], nome=typeof row[0]==='string'?row[0].trim():''; if(!nome) continue;
+    const mk={}; Object.keys(diaCol).forEach(c=>{ const v=row[c]; if(typeof v==='string'&&v.trim()) mk[diaCol[c]]=v.trim().toUpperCase(); });
+    const at=atC>=0&&typeof row[atC]==='number'?rdN(row[atC]):0, bt=btC>=0&&typeof row[btC]==='number'?rdN(row[btC]):0;
+    if(Object.keys(mk).length||at||bt) equipe.push({id:rdId(),nome:nome.toUpperCase(),m:mk,at,bt}); }
+  let ano=null; const dia={}; rows.forEach(row=>{ (row||[]).forEach((v,c)=>{ if(v instanceof Date&&!ano) ano=v.getFullYear(); if(typeof v==='string'&&/IMPLANTA/i.test(v)&&c>20){ const d=row[c+1], q=row[c+2]; if(d instanceof Date&&typeof q==='number'&&d.getMonth()+1===mes&&q>0){ dia[d.getDate()]=rdN(q); ano=ano||d.getFullYear(); } } }); });
+  return {mes,ano,equipe,dia}; }
+async function rdImportar(inp){ const f=inp.files[0]; inp.value=''; if(!f) return;
+  try{ rdMsg('Lendo o Excel...'); await rdXlsx(); const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:true}), res=[];
+    wb.SheetNames.forEach(nm=>{ const r=rdLerAba(XLSX.utils.sheet_to_json(wb.Sheets[nm],{header:1,raw:true,defval:null})); if(r&&r.equipe.length) res.push({nome:nm,...r}); });
+    if(!res.length){ rdMsg(''); showToast('❌ Não encontrei encarregados nessa planilha'); return; }
+    const txt=res.map(r=>'• '+r.nome.trim()+' → '+RD_MESES[r.mes-1]+'/'+(r.ano||RD.ano)+': '+r.equipe.length+' encarregados').join('\n');
+    if(!confirm('Importar estas abas?\n\n'+txt+'\n\nSe o mês já existir na planilha, ele será substituído.')){ rdMsg(''); return; }
+    res.forEach(r=>{ let pl=RD.cfg.planilhas.find(p=>rdNorm(p.nome)===rdNorm(r.nome)); if(!pl){ pl={id:'p'+Math.random().toString(36).slice(2,6),nome:r.nome.trim(),sufixo:'',domingo:true}; RD.cfg.planilhas.push(pl); }
+      const ano=r.ano||RD.ano, k=rdKey(pl.id,ano,r.mes); RD.dados[k]={pid:pl.id,ano,mes:r.mes,ver:Date.now(),equipe:r.equipe,dia:r.dia,metaSem:{}};
+      r.equipe.forEach(e=>Object.values(e.m).forEach(c=>{ if(!rdCod(c)) RD.cfg.codigos.push({k:c,desc:'',cor:'#888888',conta:false}); })); rdSalvar(k); });
+    rdSalvarCfg(); const p0=res[0], pl0=RD.cfg.planilhas.find(p=>rdNorm(p.nome)===rdNorm(p0.nome)); RD.pid=pl0.id; RD.ano=p0.ano||RD.ano; RD.mes=p0.mes; rdRender(); showToast('✅ '+res.length+' aba(s) importada(s)');
+  }catch(e){ rdMsg(''); showToast('❌ '+e.message); } }
 
 function goTo(p){
   if(p==='carregar') setTimeout(renderSessions,50);
@@ -2361,7 +2376,7 @@ function goTo(p){
   if(p==='obras') td('obras-data');
   if(p==='turno') turnoInit();
   if(p==='lpt') lptInit();
-  if(p==='ia') iaInit();
+  if(p==='rdo') rdoInit();
   if(p==='home') setTimeout(fitOrbital,0);
   if(p==='comunicados') comInit();
   if(p==='carregar'){td('carr-cava-data');td('carr-poda-data');}
