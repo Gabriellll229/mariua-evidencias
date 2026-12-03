@@ -577,6 +577,28 @@ table.rd tfoot input{width:34px;text-align:center;border:1px solid var(--border)
 .rd-fech small{flex-basis:100%;opacity:.75}
 table.rd th.hj{background:#f58b3a;color:#fff}
 table.rd td.hoje input{background:rgba(245,139,58,.18);border-radius:4px}
+.rd-q{border-collapse:collapse;font-size:13px;margin-top:8px;min-width:320px}
+.rd-q th,.rd-q td{border-bottom:1px solid var(--border);padding:6px 12px;text-align:center}
+.rd-q th:first-child,.rd-q td:first-child{text-align:left}
+.rd-q thead th{font-size:11px;opacity:.7}
+.rd-q tfoot td{font-weight:800;background:rgba(0,163,67,.12)}
+/* ===== TEMAS COMEMORATIVOS ===== */
+body[data-tema] #fundo-animado{background:var(--fa-base)}
+body[data-tema] #fundo-animado::before{background:var(--fa-glow)}
+body[data-tema] #sidebar{background:var(--sb-base)}
+body[data-tema] #sidebar::before{background:var(--sb-glow)}
+body[data-tema] .header{background:var(--hdr);background-size:800% 800%;box-shadow:0 2px 18px var(--hdr-sh)}
+#tema-deco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:40}
+.td-i{position:absolute;top:0;left:var(--l);font-size:var(--s);animation:var(--anim) var(--t) linear var(--d) infinite;will-change:transform;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+@keyframes tdCai{0%{transform:translate3d(0,-10vh,0) rotate(0);opacity:0}8%{opacity:.95}100%{transform:translate3d(var(--dx),108vh,0) rotate(360deg);opacity:.9}}
+@keyframes tdSobe{0%{transform:translate3d(0,108vh,0) rotate(0);opacity:0}10%{opacity:.95}85%{opacity:.9}100%{transform:translate3d(var(--dx),-12vh,0) rotate(25deg);opacity:0}}
+#tema-pill{position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:9000;color:#fff;font-weight:800;font-size:15px;padding:10px 22px;border-radius:30px;box-shadow:0 6px 24px rgba(0,0,0,.35);cursor:pointer;animation:tdPill 9s ease forwards;max-width:92vw;text-align:center}
+@keyframes tdPill{0%{opacity:0;transform:translate(-50%,-20px)}6%{opacity:1;transform:translate(-50%,0)}90%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px)}}
+.tm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.tm-it{border:1px solid #dbe5ea;border-radius:10px;padding:8px;text-align:left;cursor:pointer;background:#fff;font-family:inherit;color:#1a2a33}
+.tm-it:hover{border-color:#00a343;background:#f1faf5}
+.tm-it b{display:block;font-size:13px}.tm-it small{opacity:.7;font-size:11px}
+@media(prefers-reduced-motion:reduce){.td-i{display:none}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -1124,6 +1146,7 @@ function applyProfile(){
 }
 
 function checkBirthday(){
+  try{ if(typeof temasChecar==='function') temasChecar(); }catch(e){}
   if(!profile || !profile.birthday) return;
   const today = new Date();
   const [y,m,d] = profile.birthday.split('-').map(Number);
@@ -1195,6 +1218,7 @@ function saveEditProfile(){
       </div>
       <span id="header-username" style="font-size:12px;font-weight:700;color:#fff;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">–</span>
     </div>
+    <button class="dark-toggle" onclick="temasModal()" id="btn-temas" title="Temas comemorativos">🎨</button>
     <button class="dark-toggle" onclick="toggleDark()" id="dark-btn">🌙 Dark</button>
   </div>
 </div>
@@ -1224,6 +1248,7 @@ function saveEditProfile(){
 
 
 <!-- APP SHELL: sidebar + conteúdo -->
+<div id="tema-deco" aria-hidden="true"></div>
 <div id="fundo-animado" aria-hidden="true"><div class="luz-bg" aria-hidden="true"><i style="--l:3.3%;--s:5px;--t:12.2s;--d:-0.6s"></i><i style="--l:10.6%;--s:4px;--t:11.9s;--d:-0.7s"></i><i style="--l:14.6%;--s:4px;--t:9.7s;--d:-4.1s"></i><i style="--l:18.9%;--s:8px;--t:12.4s;--d:-10.2s"></i><i style="--l:23.7%;--s:5px;--t:14.0s;--d:-8.2s"></i><i style="--l:28.7%;--s:8px;--t:12.2s;--d:-11.9s"></i><i style="--l:34.0%;--s:5px;--t:11.3s;--d:-1.6s"></i><i style="--l:39.6%;--s:6px;--t:13.5s;--d:-9.2s"></i><i style="--l:44.8%;--s:8px;--t:14.1s;--d:-5.3s"></i><i style="--l:51.9%;--s:4px;--t:13.5s;--d:-8.4s"></i><i style="--l:57.0%;--s:8px;--t:12.4s;--d:-3.9s"></i><i style="--l:62.6%;--s:7px;--t:11.9s;--d:-3.0s"></i><i style="--l:66.3%;--s:5px;--t:9.7s;--d:-2.9s"></i><i style="--l:72.9%;--s:6px;--t:14.8s;--d:-4.3s"></i><i style="--l:80.1%;--s:4px;--t:13.1s;--d:-2.2s"></i><i style="--l:82.9%;--s:7px;--t:12.4s;--d:-11.9s"></i><i style="--l:87.1%;--s:8px;--t:13.6s;--d:-11.9s"></i><i style="--l:93.4%;--s:10px;--t:11.8s;--d:-5.9s"></i></div></div>
 <div id="app-shell">
 
@@ -2206,7 +2231,7 @@ const RD_PADRAO=()=>({ver:0,
   planilhas:[{id:'jac',nome:'Jacobina',sufixo:'JAC',domingo:false},{id:'jac_man',nome:'Manutenção JAC',sufixo:'JAC',domingo:false},{id:'irc',nome:'Irecê',sufixo:'IRC',domingo:false},{id:'srr_fsa',nome:'SRR / FSA',sufixo:'',domingo:true},{id:'srr_fsa_man',nome:'Manutenção SRR/FSA',sufixo:'',domingo:true}],
   codigos:[{k:'X',desc:'Trabalhou',cor:'#00a343',conta:true},{k:'MAN',desc:'Manutenção',cor:'#e8a317',conta:false},{k:'DES',desc:'Deslocamento',cor:'#4a7fb5',conta:false},{k:'CHU',desc:'Chuva',cor:'#5b6c9b',conta:false},{k:'DEV',desc:'Devolução',cor:'#9b59b6',conta:false},{k:'SAQ',desc:'Saque',cor:'#d9534f',conta:false},{k:'OFC',desc:'Oficina',cor:'#8d6e63',conta:false}],
   meta:{dia:3,excelente:60,meta:50,bom:30},fech:{ativo:true,hora:'17:30'}});
-let RD={cfg:null,dados:{},pid:'jac',ano:new Date().getFullYear(),mes:new Date().getMonth()+1,view:'planilha',pincel:'X',pintando:null,pronto:false,sel:{}};
+let RD={cfg:null,dados:{},pid:'jac',ano:new Date().getFullYear(),mes:new Date().getMonth()+1,view:'planilha',pincel:'X',pintando:null,pronto:false,sel:{},modoCel:'marcas',dq:null};
 const rd$=id=>document.getElementById(id);
 const rdKey=(pid,a,m)=>pid+'_'+a+'-'+String(m).padStart(2,'0');
 const rdDiasMes=(a,m)=>new Date(a,m,0).getDate();
@@ -2238,14 +2263,14 @@ function rdNoMesAtual(){ const h=new Date(); return RD.ano===h.getFullYear()&&RD
 function rdCommit(){ const a=document.activeElement; if(a&&a.blur&&a.closest&&a.closest('#page-rdo')) a.blur(); }
 function rdSomaHoje(m){ return m.equipe.reduce((a,e)=>a+rdN(e.hat)+rdN(e.hbt),0); }
 function rdFecharDia(m,ds,auto){ const d=+ds.slice(8,10); let soma=0; const desf=[]; m.fechados=m.fechados||{}; m.dia=m.dia||{};
-  m.equipe.forEach(e=>{ const at=rdN(e.hat), bt=rdN(e.hbt); if(!at&&!bt) return; e.at=rdN(e.at)+at; e.bt=rdN(e.bt)+bt; soma+=at+bt; let x=false; if(!e.m[d]){ e.m[d]='X'; x=true; } desf.push({id:e.id,at,bt,x}); e.hat=0; e.hbt=0; });
+  m.equipe.forEach(e=>{ const at=rdN(e.hat), bt=rdN(e.hbt); if(!at&&!bt) return; e.at=rdN(e.at)+at; e.bt=rdN(e.bt)+bt; soma+=at+bt; let x=false; if(!e.m[d]){ e.m[d]='X'; x=true; } e.pd=e.pd||{}; const cu=e.pd[d]||{at:0,bt:0}; e.pd[d]={at:rdN(cu.at)+at,bt:rdN(cu.bt)+bt}; desf.push({id:e.id,at,bt,x}); e.hat=0; e.hbt=0; });
   if(soma>0) m.dia[d]=rdN(m.dia[d])+soma;
   m.fechados[d]=Date.now(); m.ult={d,soma,desf,auto:!!auto,quando:Date.now()}; m.hojeData=null; rdSalvar(rdKey(m.pid,m.ano,m.mes)); return soma; }
 function rdFecharAgora(){ rdCommit(); const m=rdMesAtual(); if(!m) return; const soma=rdSomaHoje(m); if(!soma){ showToast('Nada para fechar: lance os postes de hoje nas colunas HOJE AT e HOJE BT'); return; }
   const ds=m.hojeData||rdHojeStr(); if(!confirm('Fechar o dia '+ds.slice(8,10)+'/'+ds.slice(5,7)+'?\n\nVou somar '+soma+' poste(s) ao total do mês e zerar as colunas HOJE. Os X continuam.')) return;
   rdFecharDia(m,ds,false); rdRender(); showToast('🔒 Dia fechado: '+soma+' postes somados'); }
 function rdDesfazer(){ rdCommit(); const m=rdMesAtual(); if(!m||!m.ult) return; const u=m.ult; if(!confirm('Desfazer o fechamento do dia '+u.d+'? Os '+u.soma+' postes voltam para as colunas HOJE.')) return;
-  u.desf.forEach(x=>{ const e=m.equipe.find(q=>q.id===x.id); if(!e) return; e.at=Math.max(0,rdN(e.at)-x.at); e.bt=Math.max(0,rdN(e.bt)-x.bt); e.hat=x.at; e.hbt=x.bt; if(x.x&&e.m[u.d]==='X') delete e.m[u.d]; });
+  u.desf.forEach(x=>{ const e=m.equipe.find(q=>q.id===x.id); if(!e) return; e.at=Math.max(0,rdN(e.at)-x.at); e.bt=Math.max(0,rdN(e.bt)-x.bt); e.hat=x.at; e.hbt=x.bt; if(e.pd&&e.pd[u.d]){ const q=e.pd[u.d]; q.at=Math.max(0,rdN(q.at)-x.at); q.bt=Math.max(0,rdN(q.bt)-x.bt); if(!q.at&&!q.bt) delete e.pd[u.d]; } if(x.x&&e.m[u.d]==='X') delete e.m[u.d]; });
   m.dia[u.d]=Math.max(0,rdN(m.dia[u.d])-u.soma); if(!m.dia[u.d]) delete m.dia[u.d]; delete (m.fechados||{})[u.d]; m.hojeData=rdHojeStr(new Date(m.ano,m.mes-1,u.d)); m.ult=null; rdSalvar(rdKey(m.pid,m.ano,m.mes)); rdRender(); showToast('↩ Fechamento desfeito'); }
 function rdSetHoje(r,campo,v){ const m=rdMesAtual(); m.equipe[r][campo]=rdN(v); m.hojeData=rdSomaHoje(m)>0?(m.hojeData||rdHojeStr()):null; rdSalvar(rdKey(RD.pid,RD.ano,RD.mes)); rdTotais(); rdBanner(); }
 function rdCfgFech(campo,v){ RD.cfg.fech[campo]=v; rdSalvarCfg(); rdBanner(); }
@@ -2302,6 +2327,26 @@ function rdTotais(){ const m=rdMesAtual(); if(!m) return; let sa=0,sb=0;
   m.equipe.forEach((e,r)=>{ const dias=Object.values(e.m).filter(rdConta).length, a=rd$('rd-dias-'+r), t=rd$('rd-tot-'+r); if(a) a.textContent=dias||''; if(t) t.textContent=rdTotEq(e); sa+=rdN(e.at); sb+=rdN(e.bt); });
   const f=(id,v)=>{ const x=rd$(id); if(x) x.textContent=v; }; f('rd-f-at',sa); f('rd-f-bt',sb); f('rd-f-tot',sa+sb); f('rd-f-hat',m.equipe.reduce((a,e)=>a+rdN(e.hat),0)); f('rd-f-hbt',m.equipe.reduce((a,e)=>a+rdN(e.hbt),0));
   rdDias(rdPlan(),m).forEach(x=>f('rd-eq-'+x.d,rdEquipesDia(m,x.d)||'')); }
+function rdModalPd(r,d){ const m=rdMesAtual(), e=m.equipe[r], q=(e.pd||{})[d]||{at:0,bt:0}, ds=String(d).padStart(2,'0')+'/'+String(m.mes).padStart(2,'0')+'/'+m.ano;
+  tnModal(`<h3>🔢 Postes de ${admEsc(e.nome)}</h3><div style="font-size:13px;margin-bottom:10px">Dia <b>${ds}</b></div><div style="display:flex;gap:10px"><label style="font-size:12px;font-weight:700">AT<br><input type="number" min="0" id="pd-at" class="rd-in" style="width:90px" value="${rdN(q.at)}"></label><label style="font-size:12px;font-weight:700">BT<br><input type="number" min="0" id="pd-bt" class="rd-in" style="width:90px" value="${rdN(q.bt)}"></label></div><div style="font-size:11px;color:#6b7c86;margin-top:8px">Ao salvar, o total do mês deste encarregado e os postes do dia são ajustados na mesma quantidade.</div><div style="margin-top:12px"><button class="tn2-b g" onclick="rdSalvarPd(${r},${d})">💾 Salvar</button></div>`); }
+function rdSalvarPd(r,d){ const at=rdN(rd$('pd-at').value), bt=rdN(rd$('pd-bt').value); document.querySelector('.tn2-modal').remove(); rdSetPd(r,d,at,bt); }
+function rdSetPd(r,d,at,bt){ const m=rdMesAtual(), e=m.equipe[r]; e.pd=e.pd||{}; const o=e.pd[d]||{at:0,bt:0}, da=at-rdN(o.at), db=bt-rdN(o.bt);
+  e.at=Math.max(0,rdN(e.at)+da); e.bt=Math.max(0,rdN(e.bt)+db); m.dia=m.dia||{}; const nd=Math.max(0,rdN(m.dia[d])+da+db); if(nd) m.dia[d]=nd; else delete m.dia[d];
+  if(at||bt){ e.pd[d]={at,bt}; if(!e.m[d]) e.m[d]='X'; } else delete e.pd[d];
+  rdSalvar(rdKey(RD.pid,RD.ano,RD.mes)); rdRender(); }
+function rdConsultaHtml(m){
+  const mm=String(m.mes).padStart(2,'0'); let d=(RD.dq&&RD.dq.startsWith(m.ano+'-'+mm))?+RD.dq.slice(8):null;
+  if(!d){ const ult=Object.keys(m.dia||{}).map(Number).sort((a,b)=>b-a)[0]; d=rdNoMesAtual()?new Date().getDate():(ult||1); }
+  const ds=m.ano+'-'+mm+'-'+String(d).padStart(2,'0'), pdv=e=>{ const q=(e.pd||{})[d]; return q?{at:rdN(q.at),bt:rdN(q.bt)}:{at:0,bt:0}; };
+  const lin=m.equipe.map(e=>({nome:e.nome,...pdv(e)})).filter(x=>x.at+x.bt>0).sort((a,b)=>(b.at+b.bt)-(a.at+a.bt));
+  const sem=m.equipe.filter(e=>rdConta(e.m[d])&&!(pdv(e).at+pdv(e).bt)).map(e=>e.nome), soma=lin.reduce((a,x)=>a+x.at+x.bt,0), tdia=rdN((m.dia||{})[d]);
+  return `<div class="lp-card" style="margin-top:12px"><div class="lp-h">📅 Consultar um dia <span class="lp-sub">quantos postes cada encarregado implantou</span></div>
+    <div class="rd-bar"><button class="lp-b" onclick="rdConsultarNav(-1)">◀</button><input type="date" class="rd-in" value="${ds}" onchange="rdConsultar(this.value)"><button class="lp-b" onclick="rdConsultarNav(1)">▶</button></div>
+    ${lin.length?`<table class="rd-q"><thead><tr><th>Encarregado</th><th>AT</th><th>BT</th><th>Total</th></tr></thead><tbody>${lin.map(x=>`<tr><td>${admEsc(x.nome)}</td><td>${x.at}</td><td>${x.bt}</td><td><b>${x.at+x.bt}</b></td></tr>`).join('')}</tbody><tfoot><tr><td>Total do dia</td><td>${lin.reduce((a,x)=>a+x.at,0)}</td><td>${lin.reduce((a,x)=>a+x.bt,0)}</td><td><b>${soma}</b></td></tr></tfoot></table>`:'<div style="font-size:13px;opacity:.75;padding:6px 0">Nenhum lançamento por encarregado neste dia.</div>'}
+    ${tdia&&tdia!==soma?`<div class="rd-save" style="margin-top:6px">ℹ️ Postes do dia na planilha (linha POSTES DO DIA): <b>${tdia}</b></div>`:''}
+    ${sem.length?`<div class="rd-save" style="margin-top:6px">Trabalharam sem postes lançados: ${admEsc(sem.join(', '))}</div>`:''}</div>`; }
+function rdConsultar(ds){ if(!ds) return; const [a,mo]=ds.split('-').map(Number); RD.dq=ds; RD.ano=a; RD.mes=mo; rdRender(); }
+function rdConsultarNav(delta){ const m=rdMesAtual(); const mm=String(RD.mes).padStart(2,'0'); const d=(RD.dq&&RD.dq.startsWith(RD.ano+'-'+mm))?+RD.dq.slice(8):(rdNoMesAtual()?new Date().getDate():1); const nd=new Date(RD.ano,RD.mes-1,d+delta); rdConsultar(nd.getFullYear()+'-'+String(nd.getMonth()+1).padStart(2,'0')+'-'+String(nd.getDate()).padStart(2,'0')); }
 function rdSet(r,campo,v){ const m=rdMesAtual(); if(campo==='nome') m.equipe[r].nome=String(v).toUpperCase().trim(); else m.equipe[r][campo]=rdN(v); rdSalvar(rdKey(RD.pid,RD.ano,RD.mes)); if(campo!=='nome'){ rdTotais(); } }
 function rdSetDia(d,v){ const m=rdMesAtual(); if(v===''||rdN(v)===0) delete m.dia[d]; else m.dia[d]=rdN(v); rdSalvar(rdKey(RD.pid,RD.ano,RD.mes)); }
 function rdAddEq(){ const m=rdMesAtual(), i=rd$('rd-novo'); const n=(i.value||'').toUpperCase().trim(); if(!n){ i.focus(); return; } m.equipe.push({id:rdId(),nome:n,m:{},at:0,bt:0}); rdSalvar(rdKey(RD.pid,RD.ano,RD.mes)); rdRender(); setTimeout(()=>{ const x=rd$('rd-novo'); if(x) x.focus(); },50); }
@@ -2334,20 +2379,23 @@ function rdRender(){
   if(!m) rd$('rd-corpo').innerHTML=`<div class="rd-vazio"><div style="font-size:16px;font-weight:800;margin-bottom:6px">${RD_MESES[RD.mes-1]}/${RD.ano} ainda não tem dados em "${admEsc(pl.nome)}"</div><div style="margin-bottom:12px;font-size:13px;opacity:.8">Comece copiando os encarregados do último mês salvo ou em branco.</div><button class="lp-b pri" onclick="rdCriar(true)">📋 Copiar encarregados do mês anterior</button> <button class="lp-b" onclick="rdCriar(false)">➕ Começar em branco</button></div>`;
   else if(RD.view==='painel') rdRenderPainel(m,pl); else rdRenderPlanilha(m,pl);
   rdRenderMeses(); }
-function rdRenderChips(){ const e=rd$('rd-chips'); if(!e) return; e.innerHTML=RD.cfg.codigos.map(c=>`<button class="rd-chip ${RD.pincel===c.k?'on':''}" style="--c:${c.cor}" onclick="rdPincel('${c.k}')" title="${admEsc(c.desc)}">${admEsc(c.k)}<small>${admEsc(c.desc)}</small></button>`).join('')+`<button class="rd-chip ${RD.pincel==='__apagar'?'on':''}" style="--c:#777" onclick="rdPincel('__apagar')">⌫ Apagar</button><button class="lp-b" style="padding:4px 10px" onclick="rdModalCodigos()">⚙️ Abreviações</button>`; }
+function rdModoCel(m){ RD.modoCel=m; rdRender(); }
+function rdRenderChips(){ const e=rd$('rd-chips'); if(!e) return; const pst=RD.modoCel==='postes';
+  e.innerHTML=`<button class="rd-pill ${!pst?'on':''}" onclick="rdModoCel('marcas')">📝 Marcações</button><button class="rd-pill ${pst?'on':''}" onclick="rdModoCel('postes')">🔢 Postes por dia</button><span class="rd-sep"></span>`+
+   (pst?'<span class="rd-save">Clique em um dia para ver ou lançar os postes (AT e BT) daquele encarregado.</span>':RD.cfg.codigos.map(c=>`<button class="rd-chip ${RD.pincel===c.k?'on':''}" style="--c:${c.cor}" onclick="rdPincel('${c.k}')" title="${admEsc(c.desc)}">${admEsc(c.k)}<small>${admEsc(c.desc)}</small></button>`).join('')+`<button class="rd-chip ${RD.pincel==='__apagar'?'on':''}" style="--c:#777" onclick="rdPincel('__apagar')">⌫ Apagar</button><button class="lp-b" style="padding:4px 10px" onclick="rdModalCodigos()">⚙️ Abreviações</button>`); }
 function rdRenderPlanilha(m,pl){
-  const dias=rdDias(pl,m), hj=rdNoMesAtual(), fecha=m.fechados||{}, sab=x=>x.dow===6, cel=(x,r,e)=>{ const v=e.m[x.d]||''; return `<td class="c ${v?'v':''} ${sab(x)?'sab':''} ${x.dow===0?'dom':''}" data-r="${r}" data-d="${x.d}" style="--c:${rdCor(v)}">${admEsc(v)}</td>`; };
+  const dias=rdDias(pl,m), hj=rdNoMesAtual(), fecha=m.fechados||{}, sab=x=>x.dow===6, cel=(x,r,e)=>{ const v=e.m[x.d]||''; if(RD.modoCel==='postes'){ const q=(e.pd||{})[x.d], t=q?rdN(q.at)+rdN(q.bt):0; return `<td class="c ${t?'v':''} ${sab(x)?'sab':''} ${x.dow===0?'dom':''}" data-r="${r}" data-d="${x.d}" style="--c:#0a9ba0" ${q?`title="AT ${rdN(q.at)} · BT ${rdN(q.bt)}"`:''}>${t||(v?'·':'')}</td>`; } return `<td class="c ${v?'v':''} ${sab(x)?'sab':''} ${x.dow===0?'dom':''}" data-r="${r}" data-d="${x.d}" style="--c:${rdCor(v)}">${admEsc(v)}</td>`; };
   const tr=m.equipe.map((e,r)=>`<tr><td class="nm"><button onclick="rdMoverEq(${r},-1)" title="Subir">▲</button><button onclick="rdMoverEq(${r},1)" title="Descer">▼</button><input value="${admEsc(e.nome)}" onchange="rdSet(${r},'nome',this.value)"><button onclick="rdDelEq(${r})" title="Remover">🗑</button></td>${dias.map(x=>cel(x,r,e)).join('')}<td class="tot" id="rd-dias-${r}">${Object.values(e.m).filter(rdConta).length||''}</td>${hj?`<td class="num hoje"><input type="number" min="0" value="${rdN(e.hat)||''}" onchange="rdSetHoje(${r},'hat',this.value)"></td><td class="num hoje"><input type="number" min="0" value="${rdN(e.hbt)||''}" onchange="rdSetHoje(${r},'hbt',this.value)"></td>`:''}<td class="num"><input type="number" min="0" value="${rdN(e.at)}" onchange="rdSet(${r},'at',this.value)"></td><td class="num"><input type="number" min="0" value="${rdN(e.bt)}" onchange="rdSet(${r},'bt',this.value)"></td><td class="tot" id="rd-tot-${r}">${rdTotEq(e)}</td></tr>`).join('');
   const sa=m.equipe.reduce((a,e)=>a+rdN(e.at),0), sb=m.equipe.reduce((a,e)=>a+rdN(e.bt),0), c=rdCalc(m,pl);
   rd$('rd-corpo').innerHTML=`${hj?'<div class="rd-fech" id="rd-fech"></div>':''}<div class="rd-chips" id="rd-chips"></div>
-    <div class="rd-aviso" style="margin:0 0 8px;background:rgba(0,163,67,.12);border-color:#00a343">💡 Escolha uma abreviação acima e <b>clique ou arraste</b> sobre os dias. Clicar de novo no mesmo dia apaga. Os sábados ficam em amarelo.</div>
+    ${RD.modoCel==='postes'?'':'<div class="rd-aviso" style="margin:0 0 8px;background:rgba(0,163,67,.12);border-color:#00a343">💡 Escolha uma abreviação acima e <b>clique ou arraste</b> sobre os dias. Clicar de novo no mesmo dia apaga. Os sábados ficam em amarelo.</div>'}
     <div class="rd-grid-wrap"><table class="rd" id="rd-tab"><thead><tr><th class="nm">${RD_MESES[RD.mes-1].toUpperCase()} ${RD.ano}</th>${dias.map(x=>`<th class="${sab(x)?'sab':''} ${x.dow===0?'dom':''}" ${fecha[x.d]?'title="Dia fechado"':''}>${x.d}${fecha[x.d]?'🔒':''}<small>${RD_DS[x.dow]}</small></th>`).join('')}<th>DIAS</th>${hj?'<th class="hj">HOJE AT</th><th class="hj">HOJE BT</th>':''}<th>AT</th><th>BT</th><th>TOTAL</th></tr></thead><tbody>${tr}</tbody>
-    <tfoot><tr><th class="nm" style="font-size:11px">EQUIPES NO DIA</th>${dias.map(x=>`<td id="rd-eq-${x.d}">${rdEquipesDia(m,x.d)||''}</td>`).join('')}<td></td>${hj?`<td id="rd-f-hat">${m.equipe.reduce((a,e)=>a+rdN(e.hat),0)}</td><td id="rd-f-hbt">${m.equipe.reduce((a,e)=>a+rdN(e.hbt),0)}</td>`:''}<td id="rd-f-at">${sa}</td><td id="rd-f-bt">${sb}</td><td id="rd-f-tot" class="tot">${sa+sb}</td></tr>
+    <tfoot>${RD.modoCel==='postes'?`<tr><th class="nm" style="font-size:11px">SOMA DOS ENCARREGADOS</th>${dias.map(x=>{ const t=m.equipe.reduce((a,e)=>{ const q=(e.pd||{})[x.d]; return a+(q?rdN(q.at)+rdN(q.bt):0); },0); return `<td>${t||''}</td>`; }).join('')}<td colspan="${hj?6:4}"></td></tr>`:''}<tr><th class="nm" style="font-size:11px">EQUIPES NO DIA</th>${dias.map(x=>`<td id="rd-eq-${x.d}">${rdEquipesDia(m,x.d)||''}</td>`).join('')}<td></td>${hj?`<td id="rd-f-hat">${m.equipe.reduce((a,e)=>a+rdN(e.hat),0)}</td><td id="rd-f-hbt">${m.equipe.reduce((a,e)=>a+rdN(e.hbt),0)}</td>`:''}<td id="rd-f-at">${sa}</td><td id="rd-f-bt">${sb}</td><td id="rd-f-tot" class="tot">${sa+sb}</td></tr>
     <tr><th class="nm" style="font-size:11px">POSTES DO DIA</th>${dias.map(x=>`<td><input type="number" min="0" value="${rdN((m.dia||{})[x.d])||''}" onchange="rdSetDia(${x.d},this.value)"></td>`).join('')}<td colspan="${hj?6:4}" style="font-size:11px">soma: <b>${c.somaDia}</b></td></tr></tfoot></table></div>
     <div class="rd-bar" style="margin-top:10px"><input class="rd-in" id="rd-novo" placeholder="Nome do encarregado" style="text-transform:uppercase" onkeydown="if(event.key==='Enter')rdAddEq()"><button class="lp-b pri" onclick="rdAddEq()">➕ Adicionar encarregado</button></div>
-    ${(c.somaEq>0||c.somaDia>0)?`<div class="rd-save" style="margin-top:8px">ℹ️ Soma AT+BT dos encarregados: <b>${c.somaEq}</b> · Soma dos postes do dia: <b>${c.somaDia}</b></div>`:''}`;
+    ${(c.somaEq>0||c.somaDia>0)?`<div class="rd-save" style="margin-top:8px">ℹ️ Soma AT+BT dos encarregados: <b>${c.somaEq}</b> · Soma dos postes do dia: <b>${c.somaDia}</b></div>`:''}${rdConsultaHtml(m)}`;
   rdRenderChips(); rdBanner(); }
-document.addEventListener('mousedown',ev=>{ const td=ev.target.closest&&ev.target.closest('table.rd td.c'); if(!td||ev.button!==0) return; ev.preventDefault(); const m=rdMesAtual(); if(!m) return; const cur=m.equipe[+td.dataset.r].m[td.dataset.d]||''; RD.pintando=(RD.pincel==='__apagar'||cur===RD.pincel)?'limpar':'pintar'; rdPintar(td,RD.pintando); });
+document.addEventListener('mousedown',ev=>{ const td=ev.target.closest&&ev.target.closest('table.rd td.c'); if(!td||ev.button!==0) return; ev.preventDefault(); const m=rdMesAtual(); if(!m) return; if(RD.modoCel==='postes'){ rdModalPd(+td.dataset.r,+td.dataset.d); return; } const cur=m.equipe[+td.dataset.r].m[td.dataset.d]||''; RD.pintando=(RD.pincel==='__apagar'||cur===RD.pincel)?'limpar':'pintar'; rdPintar(td,RD.pintando); });
 document.addEventListener('mouseover',ev=>{ if(!RD.pintando) return; const td=ev.target.closest&&ev.target.closest('table.rd td.c'); if(td) rdPintar(td,RD.pintando); });
 document.addEventListener('mouseup',()=>{ RD.pintando=null; });
 /* --- painel (mesmo layout do Power BI) --- */
@@ -2401,6 +2449,85 @@ async function rdImportar(inp){ const f=inp.files[0]; inp.value=''; if(!f) retur
       r.equipe.forEach(e=>Object.values(e.m).forEach(c=>{ if(!rdCod(c)) RD.cfg.codigos.push({k:c,desc:'',cor:'#888888',conta:false}); })); rdSalvar(k); });
     rdSalvarCfg(); const p0=res[0], pl0=RD.cfg.planilhas.find(p=>rdNorm(p.nome)===rdNorm(p0.nome)); RD.pid=pl0.id; RD.ano=p0.ano||RD.ano; RD.mes=p0.mes; rdRender(); showToast('✅ '+res.length+' aba(s) importada(s)');
   }catch(e){ rdMsg(''); showToast('❌ '+e.message); } }
+
+/* ===== TEMAS COMEMORATIVOS (feriados do Brasil, datas importantes e aniversário) ===== */
+const TEMAS={
+  reveillon:{n:'Ano Novo',e:'🎆',q:'27/12 a 02/01',msg:'Feliz Ano Novo! Que venha um ano de muitas conquistas! 🥂',c:['#1b2a6b','#d4a017','#9aa5b1'],h:['#0b1745','#a67c00'],d:{t:'sobe',i:['✨','🎆','🥂','⭐','🎇'],n:28}},
+  natal:{n:'Natal',e:'🎄',q:'20 a 26/12',msg:'Feliz Natal! Que a paz e a união estejam com você e sua família! 🎄',c:['#c0392b','#1f7a45','#f5c542'],h:['#7a1010','#176b3a'],d:{t:'cai',i:['❄️','❄️','⭐','🎄','🎁','🔔'],n:30}},
+  mulher:{n:'Dia da Mulher',e:'🌸',q:'08/03',msg:'Feliz Dia Internacional da Mulher! 💜',c:['#8e44ad','#e84393','#fd79a8'],h:['#5b2a86','#c2185b'],d:{t:'cai',i:['🌸','🌷','💜','🌺'],n:24}},
+  carnaval:{n:'Carnaval',e:'🎭',q:'sáb a ter de Carnaval',msg:'É Carnaval! Divirta-se com responsabilidade! 🎭',c:['#e91e63','#ffc107','#00bcd4'],h:['#6a1b9a','#e65100'],d:{t:'cai',i:['🎊','🎉','🎭','🥁','🎶'],n:34}},
+  pascoa:{n:'Páscoa',e:'🐰',q:'qui a dom da Páscoa',msg:'Feliz Páscoa! Que seja um tempo de renovação e esperança! 🐰',c:['#a78bfa','#f9a8d4','#fde68a'],h:['#6d4c9f','#c9a227'],d:{t:'cai',i:['🐰','🥚','🍫','🌷'],n:22}},
+  tiradentes:{n:'Tiradentes',e:'🇧🇷',q:'21/04',msg:'Dia de Tiradentes! 🇧🇷',c:['#0a8f3c','#f2c200','#1d4ed8'],h:['#006b2f','#b79400'],d:{t:'cai',i:['🇧🇷','⭐','✨'],n:20}},
+  trabalhador:{n:'Dia do Trabalhador',e:'👷',q:'01/05',msg:'Feliz Dia do Trabalhador! Parabéns a quem constrói o Brasil! 👷',c:['#1d4ed8','#f59e0b','#dc2626'],h:['#0f2f7a','#b45309'],d:{t:'cai',i:['👷','🛠️','⚡','🔧','💪'],n:22}},
+  maes:{n:'Dia das Mães',e:'💐',q:'2º domingo de maio (sex a dom)',msg:'Feliz Dia das Mães! 💐',c:['#ec4899','#f472b6','#fbbf24'],h:['#9d174d','#db2777'],d:{t:'cai',i:['🌷','💐','❤️','🌸'],n:26}},
+  meioambiente:{n:'Meio Ambiente',e:'🌳',q:'05/06',msg:'Dia Mundial do Meio Ambiente! Cuidar da natureza é cuidar de todos. 🌎',c:['#15803d','#4ade80','#0ea5e9'],h:['#14532d','#0e7490'],d:{t:'cai',i:['🍃','🌳','♻️','🌎'],n:22}},
+  namorados:{n:'Dia dos Namorados',e:'💕',q:'12/06',msg:'Feliz Dia dos Namorados! 💕',c:['#e11d48','#fb7185','#f9a8d4'],h:['#881337','#e11d48'],d:{t:'sobe',i:['❤️','💕','💘','🌹'],n:26}},
+  junino:{n:'Festas Juninas',e:'🌽',q:'13 a 30/06',msg:'É tempo de Festa Junina! Viva o Arraiá! 🌽🔥',c:['#ea580c','#facc15','#16a34a'],h:['#9a3412','#ca8a04'],d:{t:'cai',i:['🎈','🔥','🌽','🎆','🚩'],n:28}},
+  bahia:{n:'2 de Julho',e:'🕊️',q:'02/07',msg:'2 de Julho — Independência da Bahia! 💙❤️',c:['#1d4ed8','#dc2626','#f8fafc'],h:['#0b2a7a','#b91c1c'],d:{t:'cai',i:['⭐','🕊️','🚩'],n:22}},
+  pais:{n:'Dia dos Pais',e:'👔',q:'2º domingo de agosto (sex a dom)',msg:'Feliz Dia dos Pais! 💙',c:['#1d4ed8','#0ea5e9','#64748b'],h:['#12327e','#0369a1'],d:{t:'cai',i:['👔','⭐','🏆','💙'],n:22}},
+  independencia:{n:'Independência do Brasil',e:'🇧🇷',q:'07/09',msg:'Independência do Brasil! 🇧🇷',c:['#0a8f3c','#f2c200','#1d4ed8'],h:['#006b2f','#b79400'],d:{t:'cai',i:['🇧🇷','⭐','🎆'],n:24}},
+  aparecida:{n:'N. Sra. Aparecida e Crianças',e:'🙏',q:'12/10',msg:'Nossa Senhora Aparecida • Feliz Dia das Crianças! 🙏🎈',c:['#1d4ed8','#93c5fd','#fbbf24'],h:['#0b2a7a','#2563eb'],d:{t:'cai',i:['✨','🙏','💙','🧸','🎈'],n:24}},
+  finados:{n:'Finados',e:'🕯️',q:'02/11',msg:'Dia de Finados — um dia de saudade e respeito. 🕯️',c:['#6b7280','#7c3aed','#475569'],h:['#1f2937','#4b3b7a'],d:{t:'cai',i:['🕯️','🕊️','✨'],n:10}},
+  republica:{n:'Proclamação da República',e:'🇧🇷',q:'15/11',msg:'Proclamação da República! 🇧🇷',c:['#0a8f3c','#f2c200','#1d4ed8'],h:['#006b2f','#b79400'],d:{t:'cai',i:['🇧🇷','⭐','✨'],n:20}},
+  consciencia:{n:'Consciência Negra',e:'✊🏿',q:'20/11',msg:'Dia da Consciência Negra — respeito, igualdade e orgulho! ✊🏿',c:['#111827','#d97706','#b91c1c'],h:['#111827','#b45309'],d:{t:'cai',i:['✊🏿','🌍','✨','🖤'],n:18}},
+  corpus:{n:'Corpus Christi',e:'✨',q:'quinta de Corpus Christi',msg:'Corpus Christi — um dia de fé e tradição. ✨',c:['#d4a017','#f5f5f4','#b45309'],h:['#7a5a00','#a16207'],d:{t:'cai',i:['✨','🌸','🕊️'],n:18}},
+  aniversario:{n:'Aniversário',e:'🎂',q:'o seu aniversário',msg:'',c:['#ec4899','#8b5cf6','#f59e0b'],h:['#a21caf','#ec4899'],d:{t:'sobe',i:['🎈','🎉','🎂','🎁','🎊','🎈'],n:36}}
+};
+const temaPascoa=y=>{ const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mes=Math.floor((h+l-7*m+114)/31),dia=((h+l-7*m+114)%31)+1; return new Date(y,mes-1,dia); };
+const temaDom2=(y,mon)=>{ const d1=new Date(y,mon-1,1).getDay(); return new Date(y,mon-1,1+((7-d1)%7)+7); };
+function temaChave(dt){ const y=dt.getFullYear(), m=dt.getMonth()+1, d=dt.getDate(), md=m*100+d, hoje=new Date(y,m-1,d), P=temaPascoa(y), dif=Math.round((hoje-P)/864e5);
+  if(dif>=-50&&dif<=-47) return 'carnaval'; if(dif>=-3&&dif<=0) return 'pascoa'; if(dif===60) return 'corpus';
+  if(md>=1227||md<=102) return 'reveillon'; if(md>=1220&&md<=1226) return 'natal';
+  const dm=Math.round((hoje-temaDom2(y,5))/864e5); if(dm>=-2&&dm<=0) return 'maes';
+  const dp=Math.round((hoje-temaDom2(y,8))/864e5); if(dp>=-2&&dp<=0) return 'pais';
+  if(md===308) return 'mulher'; if(md===421) return 'tiradentes'; if(md===501) return 'trabalhador'; if(md===605) return 'meioambiente'; if(md===612) return 'namorados';
+  if(md>=613&&md<=630) return 'junino'; if(md===702) return 'bahia'; if(md===907) return 'independencia'; if(md===1012) return 'aparecida'; if(md===1102) return 'finados'; if(md===1115) return 'republica'; if(md===1120) return 'consciencia';
+  return null; }
+function temaPerfil(){ try{ return JSON.parse(localStorage.getItem('mariua_profile')||'null')||{}; }catch(e){ return {}; } }
+function temaAniv(dt){ const b=(temaPerfil().birthday||'').split('-').map(Number); if(b.length<3||!b[1]) return false; let mo=b[1], d=b[2]; if(mo===2&&d===29&&!(new Date(dt.getFullYear(),1,29).getMonth()===1)) d=28; return dt.getMonth()+1===mo&&dt.getDate()===d; }
+const temaCfg=()=>Object.assign({ligado:true,deco:true},(()=>{ try{ return JSON.parse(localStorage.getItem('mariua_temas')||'{}'); }catch(e){ return {}; } })());
+let TEMA_ATUAL=null, TEMA_PREVIEW=null;
+function temaMsg(ch,dt){ const t=TEMAS[ch]; if(ch==='aniversario'){ const n=(temaPerfil().nome||'').trim(); return 'Feliz aniversário'+(n?', '+n:'')+'! Muita saúde, paz e alegria! 🎉'; }
+  if(ch==='junino'){ const d=dt.getDate(); if(d===13) return 'Dia de Santo Antônio! Começam as festas juninas! 🌽'; if(d===24) return 'Viva São João! 🔥🌽 Bom arraiá!'; if(d===29) return 'Dia de São Pedro! 🎆🌽'; }
+  if(ch==='pascoa'){ const dif=Math.round((new Date(dt.getFullYear(),dt.getMonth(),dt.getDate())-temaPascoa(dt.getFullYear()))/864e5); if(dif===-2) return 'Sexta-feira Santa — um dia de paz e reflexão. 🕊️'; }
+  return t.msg; }
+function temaVars(t,dark){ const [a,b,c]=t.c, mix=(x,p,base)=>`color-mix(in srgb,${x} ${p}%,${base})`, rgb=(x,al)=>`color-mix(in srgb,${x} ${al}%,transparent)`;
+  const st=document.documentElement.style, set=(k,v)=>st.setProperty(k,v);
+  if(!dark){ set('--fa-base',`linear-gradient(135deg,${mix(a,16,'#fff')} 0%,${mix(b,24,'#fff')} 45%,${mix(c,30,'#fff')} 70%,${mix(a,12,'#fff')} 100%)`);
+    set('--fa-glow',`radial-gradient(circle at 20% 30%,${rgb(a,38)} 0,transparent 36%),radial-gradient(circle at 80% 22%,${rgb(c,42)} 0,transparent 34%),radial-gradient(circle at 68% 82%,${rgb(b,34)} 0,transparent 38%),radial-gradient(circle at 24% 86%,${rgb(c,36)} 0,transparent 35%)`);
+    set('--sb-base',`linear-gradient(180deg,${mix(a,12,'#fff')} 0%,${mix(b,24,'#fff')} 55%,${mix(c,34,'#fff')} 100%)`);
+    set('--sb-glow',`radial-gradient(circle at 25% 15%,${rgb(a,40)} 0,transparent 40%),radial-gradient(circle at 80% 50%,${rgb(c,44)} 0,transparent 38%),radial-gradient(circle at 30% 90%,${rgb(b,34)} 0,transparent 42%)`); }
+  else { set('--fa-base',`linear-gradient(180deg,${mix(a,30,'#020a10')} 0%,${mix(b,22,'#010a14')} 50%,#00050b 100%)`);
+    set('--fa-glow',`radial-gradient(circle at 20% 28%,${rgb(a,42)} 0,transparent 36%),radial-gradient(circle at 82% 22%,${rgb(c,38)} 0,transparent 34%),radial-gradient(circle at 66% 84%,${rgb(b,40)} 0,transparent 38%),radial-gradient(circle at 22% 86%,${rgb(c,34)} 0,transparent 35%)`);
+    set('--sb-base',`linear-gradient(180deg,${mix(a,30,'#04141f')} 0%,${mix(b,20,'#02101a')} 50%,#010a14 100%)`);
+    set('--sb-glow',`radial-gradient(circle at 25% 15%,${rgb(a,40)} 0,transparent 40%),radial-gradient(circle at 80% 50%,${rgb(c,36)} 0,transparent 38%),radial-gradient(circle at 30% 90%,${rgb(b,38)} 0,transparent 42%)`); }
+  set('--hdr',`linear-gradient(270deg,${t.h[0]},${t.h[1]},${t.h[0]},${t.h[1]},${t.h[0]})`); set('--hdr-sh',`color-mix(in srgb,${t.h[1]} 55%,transparent)`); }
+function temaDeco(t,ativo){ const el=document.getElementById('tema-deco'); if(!el) return; el.innerHTML=''; if(!ativo) return; const anim=t.d.t==='sobe'?'tdSobe':'tdCai';
+  for(let k=0;k<t.d.n;k++){ const sp=document.createElement('span'); sp.className='td-i'; sp.textContent=t.d.i[k%t.d.i.length]; const dur=9+Math.random()*9;
+    sp.style.cssText=`--l:${(Math.random()*96).toFixed(1)}%;--s:${14+Math.floor(Math.random()*20)}px;--t:${dur.toFixed(1)}s;--d:-${(Math.random()*dur).toFixed(1)}s;--dx:${Math.round((Math.random()-.5)*160)}px;--anim:${anim}`; el.appendChild(sp); } }
+function temaPill(ch,msg,forcar){ const k='mariua_pill_'+rdHojeStr()+'_'+ch; if(!forcar&&sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); const o=document.getElementById('tema-pill'); if(o) o.remove(); const t=TEMAS[ch], p=document.createElement('div'); p.id='tema-pill'; p.textContent=t.e+' '+msg;
+  p.style.background=`linear-gradient(90deg,${t.h[0]},${t.h[1]})`; p.onclick=()=>p.remove(); document.body.appendChild(p); setTimeout(()=>p.remove(),9200); }
+function temaAplicar(ch,op){ op=op||{}; const btn=document.getElementById('btn-temas'), dark=document.body.classList.contains('dark');
+  if(!ch){ TEMA_ATUAL=null; document.body.removeAttribute('data-tema'); const st=document.documentElement.style; ['--fa-base','--fa-glow','--sb-base','--sb-glow','--hdr','--hdr-sh'].forEach(v=>st.removeProperty(v)); temaDeco(null,false); const pl=document.getElementById('tema-pill'); if(pl) pl.remove(); if(btn){ btn.textContent='🎨'; btn.title='Temas comemorativos'; } return; }
+  const t=TEMAS[ch], cfg=temaCfg(), dt=new Date(); TEMA_ATUAL=ch; document.body.setAttribute('data-tema',ch); temaVars(t,dark); temaDeco(t,cfg.deco||op.forcarDeco);
+  if(btn){ btn.textContent=t.e; btn.title='Tema de hoje: '+t.n+' (clique para ver os temas)'; } if(!op.silencioso) temaPill(ch,temaMsg(ch,dt),!!op.preview); }
+function temasChecar(){ if(TEMA_PREVIEW) return; const cfg=temaCfg(), dt=new Date(); if(!cfg.ligado){ if(TEMA_ATUAL) temaAplicar(null); return; }
+  const ch=temaAniv(dt)?'aniversario':temaChave(dt); if(ch!==TEMA_ATUAL) temaAplicar(ch); }
+function temasPreview(ch){ document.querySelector('.tn2-modal')&&document.querySelector('.tn2-modal').remove(); TEMA_PREVIEW=ch; temaAplicar(ch,{preview:true,forcarDeco:true}); showToast('Pré-visualização: '+TEMAS[ch].n+'. Abra 🎨 > "Voltar ao normal" para sair.'); }
+function temasSair(){ TEMA_PREVIEW=null; document.querySelector('.tn2-modal')&&document.querySelector('.tn2-modal').remove(); const c=TEMA_ATUAL; TEMA_ATUAL='__'; temasChecar(); if(TEMA_ATUAL==='__'){ temaAplicar(null); } }
+function temasProximo(){ const hoje=new Date(), atual=TEMA_PREVIEW?null:TEMA_ATUAL; for(let i=1;i<=400;i++){ const d=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()+i), ch=temaChave(d); if(ch&&ch!==temaChave(hoje)) return {ch,dias:i,data:d}; } return null; }
+function temasCfgSet(campo,v){ const c=temaCfg(); c[campo]=v; try{ localStorage.setItem('mariua_temas',JSON.stringify(c)); }catch(e){} if(!TEMA_PREVIEW){ TEMA_ATUAL='__'; temasChecar(); if(TEMA_ATUAL==='__') temaAplicar(null); } else temaAplicar(TEMA_PREVIEW,{silencioso:true,forcarDeco:true}); }
+function temasModal(){ const cfg=temaCfg(), prox=temasProximo(), dt=new Date(), hojeCh=temaAniv(dt)?'aniversario':temaChave(dt);
+  tnModal(`<h3>🎨 Temas comemorativos</h3>
+   <div style="font-size:13px;margin-bottom:8px">Hoje: <b>${hojeCh?TEMAS[hojeCh].e+' '+TEMAS[hojeCh].n:'nenhum tema especial'}</b>${prox?` · próximo: <b>${TEMAS[prox.ch].e} ${TEMAS[prox.ch].n}</b> em ${prox.dias} dia${prox.dias===1?'':'s'} (${prox.data.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})})`:''}</div>
+   <label style="display:block;font-size:13px;padding:3px 0"><input type="checkbox" ${cfg.ligado?'checked':''} onchange="temasCfgSet('ligado',this.checked)"> Mudar o visual nos feriados e datas importantes</label>
+   <label style="display:block;font-size:13px;padding:3px 0"><input type="checkbox" ${cfg.deco?'checked':''} onchange="temasCfgSet('deco',this.checked)"> Mostrar decorações animadas</label>
+   <div style="font-size:12px;color:#6b7c86;margin:10px 0 2px">Clique em um tema para ver como fica (só para você, até recarregar):</div>
+   <div class="tm-grid">${Object.keys(TEMAS).map(k=>`<button class="tm-it" onclick="temasPreview('${k}')"><b>${TEMAS[k].e} ${TEMAS[k].n}</b><small>${TEMAS[k].q}</small></button>`).join('')}</div>
+   <button class="tn2-b g" onclick="temasSair()">↩ Voltar ao normal</button>`); }
+(function(){ const iniciar=()=>{ setTimeout(temasChecar,500); setInterval(temasChecar,600000); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) temasChecar(); });
+    new MutationObserver(()=>{ if(TEMA_ATUAL&&TEMAS[TEMA_ATUAL]) temaVars(TEMAS[TEMA_ATUAL],document.body.classList.contains('dark')); }).observe(document.body,{attributes:true,attributeFilter:['class']}); };
+  if(document.readyState==='complete') iniciar(); else window.addEventListener('load',iniciar); })();
 
 function goTo(p){
   if(p==='carregar') setTimeout(renderSessions,50);
