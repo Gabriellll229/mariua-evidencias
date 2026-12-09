@@ -584,12 +584,16 @@ table.rd td.hoje input{background:rgba(245,139,58,.18);border-radius:4px}
 .rd-q tfoot td{font-weight:800;background:rgba(0,163,67,.12)}
 /* ===== TEMAS COMEMORATIVOS ===== */
 body[data-tema] #fundo-animado{background:var(--fa-base)}
-body[data-tema] #fundo-animado::before{background:var(--fa-glow)}
+body[data-tema] #fundo-animado::before{background:var(--fa-glow);display:var(--fa-glow-on,block);animation-duration:calc(16s*var(--fa-vel,1))}
+body[data-tema] #fundo-animado::after{display:var(--fa-feixe-on,block);animation-duration:calc(9s*var(--fa-vel,1))}
+body[data-tema] .luz-bg{display:var(--fa-part-on,block)}
+body[data-tema] .luz-bg i{animation-duration:calc(var(--t)*var(--fa-vel,1))}
+body[data-tema] #sidebar::after{display:var(--fa-feixe-on,block);animation-duration:calc(8s*var(--fa-vel,1))}
 body[data-tema] #sidebar{background:var(--sb-base)}
-body[data-tema] #sidebar::before{background:var(--sb-glow)}
+body[data-tema] #sidebar::before{background:var(--sb-glow);display:var(--fa-glow-on,block);animation-duration:calc(14s*var(--fa-vel,1))}
 body[data-tema] .header{background:var(--hdr);background-size:800% 800%;box-shadow:0 2px 18px var(--hdr-sh)}
 #tema-deco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:40}
-.td-i{position:absolute;top:0;left:var(--l);font-size:var(--s);animation:var(--anim) var(--t) linear var(--d) infinite;will-change:transform;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+.td-i{position:absolute;top:0;left:var(--l);font-size:var(--s);animation:var(--anim) var(--t) linear var(--d) infinite;animation-duration:calc(var(--t)*var(--fa-vel,1));will-change:transform;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
 @keyframes tdCai{0%{transform:translate3d(0,-10vh,0) rotate(0);opacity:0}8%{opacity:.95}100%{transform:translate3d(var(--dx),108vh,0) rotate(360deg);opacity:.9}}
 @keyframes tdSobe{0%{transform:translate3d(0,108vh,0) rotate(0);opacity:0}10%{opacity:.95}85%{opacity:.9}100%{transform:translate3d(var(--dx),-12vh,0) rotate(25deg);opacity:0}}
 #tema-pill{position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:9000;color:#fff;font-weight:800;font-size:15px;padding:10px 22px;border-radius:30px;box-shadow:0 6px 24px rgba(0,0,0,.35);cursor:pointer;animation:tdPill 9s ease forwards;max-width:92vw;text-align:center}
@@ -599,6 +603,11 @@ body[data-tema] .header{background:var(--hdr);background-size:800% 800%;box-shad
 .tm-it:hover{border-color:#00a343;background:#f1faf5}
 .tm-it b{display:block;font-size:13px}.tm-it small{opacity:.7;font-size:11px}
 @media(prefers-reduced-motion:reduce){.td-i{display:none}}
+.tp-lin{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0;font-size:13px}
+.tp-lin label{display:flex;gap:6px;align-items:center;font-weight:600}
+.tp-lin input[type=color]{width:38px;height:30px;border:none;padding:0;background:none;cursor:pointer}
+.tp-lin input[type=range]{width:150px}
+.tp-pre{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px;margin:6px 0}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -2491,8 +2500,8 @@ function temaMsg(ch,dt){ const t=TEMAS[ch]; if(ch==='aniversario'){ const n=(tem
   if(ch==='junino'){ const d=dt.getDate(); if(d===13) return 'Dia de Santo Antônio! Começam as festas juninas! 🌽'; if(d===24) return 'Viva São João! 🔥🌽 Bom arraiá!'; if(d===29) return 'Dia de São Pedro! 🎆🌽'; }
   if(ch==='pascoa'){ const dif=Math.round((new Date(dt.getFullYear(),dt.getMonth(),dt.getDate())-temaPascoa(dt.getFullYear()))/864e5); if(dif===-2) return 'Sexta-feira Santa — um dia de paz e reflexão. 🕊️'; }
   return t.msg; }
-function temaVars(t,dark){ const [a,b,c]=t.c, mix=(x,p,base)=>`color-mix(in srgb,${x} ${p}%,${base})`, rgb=(x,al)=>`color-mix(in srgb,${x} ${al}%,transparent)`;
-  const st=document.documentElement.style, set=(k,v)=>st.setProperty(k,v);
+function temaVars(t,dark){ const [a,b,c]=t.c, mix=(x,p,base)=>`color-mix(in srgb,${x} ${p}%,${base})`, rgb=(x,al)=>`color-mix(in srgb,${x} ${Math.min(95,Math.round(al*k))}%,transparent)`;
+  const k=t.k||1, st=document.documentElement.style, set=(kk,v)=>st.setProperty(kk,v), fx=t.fx||{}; set('--fa-glow-on',fx.glow===false?'none':'block'); set('--fa-feixe-on',fx.feixe===false?'none':'block'); set('--fa-part-on',fx.part===false?'none':'block'); set('--fa-vel',String(fx.vel||1));
   if(!dark){ set('--fa-base',`linear-gradient(135deg,${mix(a,16,'#fff')} 0%,${mix(b,24,'#fff')} 45%,${mix(c,30,'#fff')} 70%,${mix(a,12,'#fff')} 100%)`);
     set('--fa-glow',`radial-gradient(circle at 20% 30%,${rgb(a,38)} 0,transparent 36%),radial-gradient(circle at 80% 22%,${rgb(c,42)} 0,transparent 34%),radial-gradient(circle at 68% 82%,${rgb(b,34)} 0,transparent 38%),radial-gradient(circle at 24% 86%,${rgb(c,36)} 0,transparent 35%)`);
     set('--sb-base',`linear-gradient(180deg,${mix(a,12,'#fff')} 0%,${mix(b,24,'#fff')} 55%,${mix(c,34,'#fff')} 100%)`);
@@ -2504,15 +2513,15 @@ function temaVars(t,dark){ const [a,b,c]=t.c, mix=(x,p,base)=>`color-mix(in srgb
   set('--hdr',`linear-gradient(270deg,${t.h[0]},${t.h[1]},${t.h[0]},${t.h[1]},${t.h[0]})`); set('--hdr-sh',`color-mix(in srgb,${t.h[1]} 55%,transparent)`); }
 function temaDeco(t,ativo){ const el=document.getElementById('tema-deco'); if(!el) return; el.innerHTML=''; if(!ativo) return; const anim=t.d.t==='sobe'?'tdSobe':'tdCai';
   for(let k=0;k<t.d.n;k++){ const sp=document.createElement('span'); sp.className='td-i'; sp.textContent=t.d.i[k%t.d.i.length]; const dur=9+Math.random()*9;
-    sp.style.cssText=`--l:${(Math.random()*96).toFixed(1)}%;--s:${14+Math.floor(Math.random()*20)}px;--t:${dur.toFixed(1)}s;--d:-${(Math.random()*dur).toFixed(1)}s;--dx:${Math.round((Math.random()-.5)*160)}px;--anim:${anim}`; el.appendChild(sp); } }
+    sp.style.cssText=`--l:${(Math.random()*96).toFixed(1)}%;--s:${Math.round((t.d.tam||24)*.6+Math.random()*(t.d.tam||24)*.8)}px;--t:${dur.toFixed(1)}s;--d:-${(Math.random()*dur).toFixed(1)}s;--dx:${Math.round((Math.random()-.5)*160)}px;--anim:${anim}`; el.appendChild(sp); } }
 function temaPill(ch,msg,forcar){ const k='mariua_pill_'+rdHojeStr()+'_'+ch; if(!forcar&&sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); const o=document.getElementById('tema-pill'); if(o) o.remove(); const t=TEMAS[ch], p=document.createElement('div'); p.id='tema-pill'; p.textContent=t.e+' '+msg;
   p.style.background=`linear-gradient(90deg,${t.h[0]},${t.h[1]})`; p.onclick=()=>p.remove(); document.body.appendChild(p); setTimeout(()=>p.remove(),9200); }
 function temaAplicar(ch,op){ op=op||{}; const btn=document.getElementById('btn-temas'), dark=document.body.classList.contains('dark');
-  if(!ch){ TEMA_ATUAL=null; document.body.removeAttribute('data-tema'); const st=document.documentElement.style; ['--fa-base','--fa-glow','--sb-base','--sb-glow','--hdr','--hdr-sh'].forEach(v=>st.removeProperty(v)); temaDeco(null,false); const pl=document.getElementById('tema-pill'); if(pl) pl.remove(); if(btn){ btn.textContent='🎨'; btn.title='Temas comemorativos'; } return; }
-  const t=TEMAS[ch], cfg=temaCfg(), dt=new Date(); TEMA_ATUAL=ch; document.body.setAttribute('data-tema',ch); temaVars(t,dark); temaDeco(t,cfg.deco||op.forcarDeco);
-  if(btn){ btn.textContent=t.e; btn.title='Tema de hoje: '+t.n+' (clique para ver os temas)'; } if(!op.silencioso) temaPill(ch,temaMsg(ch,dt),!!op.preview); }
-function temasChecar(){ if(TEMA_PREVIEW) return; const cfg=temaCfg(), dt=new Date(); if(!cfg.ligado){ if(TEMA_ATUAL) temaAplicar(null); return; }
-  const ch=temaAniv(dt)?'aniversario':temaChave(dt); if(ch!==TEMA_ATUAL) temaAplicar(ch); }
+  if(!ch){ TEMA_ATUAL=null; document.body.removeAttribute('data-tema'); const st=document.documentElement.style; ['--fa-base','--fa-glow','--sb-base','--sb-glow','--hdr','--hdr-sh','--fa-glow-on','--fa-feixe-on','--fa-part-on','--fa-vel'].forEach(v=>st.removeProperty(v)); temaDeco(null,false); const pl=document.getElementById('tema-pill'); if(pl) pl.remove(); if(btn){ btn.textContent='🎨'; btn.title='Temas comemorativos'; } return; }
+  const t=TEMAS[ch], cfg=temaCfg(), dt=new Date(); TEMA_ATUAL=ch; document.body.setAttribute('data-tema',ch); temaVars(t,dark); temaDeco(t,(cfg.deco||op.forcarDeco)&&(t.d.n>0));
+  if(btn){ btn.textContent=ch==='meu'?'🎨':t.e; btn.title=ch==='meu'?'Meu tema (clique para ver os temas)':'Tema de hoje: '+t.n+' (clique para ver os temas)'; } if(!op.silencioso&&ch!=='meu') temaPill(ch,temaMsg(ch,dt),!!op.preview); }
+function temasChecar(){ if(TEMA_PREVIEW) return; const cfg=temaCfg(), dt=new Date(); let ch=null; if(cfg.ligado) ch=temaAniv(dt)?'aniversario':temaChave(dt); if(!ch&&TP.ativo){ tpMontar(); ch='meu'; }
+  if(!ch){ if(TEMA_ATUAL) temaAplicar(null); return; } if(ch!==TEMA_ATUAL) temaAplicar(ch,{silencioso:ch==='meu'}); }
 function temasPreview(ch){ document.querySelector('.tn2-modal')&&document.querySelector('.tn2-modal').remove(); TEMA_PREVIEW=ch; temaAplicar(ch,{preview:true,forcarDeco:true}); showToast('Pré-visualização: '+TEMAS[ch].n+'. Abra 🎨 > "Voltar ao normal" para sair.'); }
 function temasSair(){ TEMA_PREVIEW=null; document.querySelector('.tn2-modal')&&document.querySelector('.tn2-modal').remove(); const c=TEMA_ATUAL; TEMA_ATUAL='__'; temasChecar(); if(TEMA_ATUAL==='__'){ temaAplicar(null); } }
 function temasProximo(){ const hoje=new Date(), atual=TEMA_PREVIEW?null:TEMA_ATUAL; for(let i=1;i<=400;i++){ const d=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()+i), ch=temaChave(d); if(ch&&ch!==temaChave(hoje)) return {ch,dias:i,data:d}; } return null; }
@@ -2522,10 +2531,58 @@ function temasModal(){ const cfg=temaCfg(), prox=temasProximo(), dt=new Date(), 
    <div style="font-size:13px;margin-bottom:8px">Hoje: <b>${hojeCh?TEMAS[hojeCh].e+' '+TEMAS[hojeCh].n:'nenhum tema especial'}</b>${prox?` · próximo: <b>${TEMAS[prox.ch].e} ${TEMAS[prox.ch].n}</b> em ${prox.dias} dia${prox.dias===1?'':'s'} (${prox.data.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})})`:''}</div>
    <label style="display:block;font-size:13px;padding:3px 0"><input type="checkbox" ${cfg.ligado?'checked':''} onchange="temasCfgSet('ligado',this.checked)"> Mudar o visual nos feriados e datas importantes</label>
    <label style="display:block;font-size:13px;padding:3px 0"><input type="checkbox" ${cfg.deco?'checked':''} onchange="temasCfgSet('deco',this.checked)"> Mostrar decorações animadas</label>
-   <div style="font-size:12px;color:#6b7c86;margin:10px 0 2px">Clique em um tema para ver como fica (só para você, até recarregar):</div>
-   <div class="tm-grid">${Object.keys(TEMAS).map(k=>`<button class="tm-it" onclick="temasPreview('${k}')"><b>${TEMAS[k].e} ${TEMAS[k].n}</b><small>${TEMAS[k].q}</small></button>`).join('')}</div>
+   <button class="tn2-b g" style="margin:6px 0" onclick="document.querySelector('.tn2-modal').remove();tpModal()">✨ Personalizar o meu tema ${TP.ativo?'(ligado)':''}</button>
+   <div style="font-size:12px;color:#6b7c86;margin:10px 0 2px">Ou clique em um tema para ver como fica (só para você, até recarregar):</div>
+   <div class="tm-grid">${Object.keys(TEMAS).filter(k=>k!=='meu').map(k=>`<button class="tm-it" onclick="temasPreview('${k}')"><b>${TEMAS[k].e} ${TEMAS[k].n}</b><small>${TEMAS[k].q}</small></button>`).join('')}</div>
    <button class="tn2-b g" onclick="temasSair()">↩ Voltar ao normal</button>`); }
-(function(){ const iniciar=()=>{ setTimeout(temasChecar,500); setInterval(temasChecar,600000); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) temasChecar(); });
+
+
+/* ===== MEU TEMA (personalizado, salvo por usuário) ===== */
+const TP_PADRAO={ativo:false,c:['#00a343','#0a9ba0','#f5c542'],h:['#0b6b3a','#12995f'],brilho:60,rapidez:1,glow:true,feixe:true,part:true,emoji:false,emojis:'',modo:'cai',qtd:20,tam:24,ver:0};
+const TP_PRESETS={
+  'Oceano':{c:['#0e7490','#0284c7','#22d3ee'],h:['#06394f','#0a7ea4'],emojis:'🫧 🐠 🌊'},
+  'Floresta':{c:['#15803d','#65a30d','#facc15'],h:['#14532d','#3f6212'],emojis:'🍃 🌿 🍀'},
+  'Pôr do sol':{c:['#ea580c','#db2777','#fbbf24'],h:['#9a3412','#be185d'],emojis:'🌅 ✨ 🕊️'},
+  'Roxo':{c:['#7c3aed','#c026d3','#60a5fa'],h:['#4c1d95','#a21caf'],emojis:'✨ 🔮 💜'},
+  'Rosa':{c:['#ec4899','#f472b6','#fda4af'],h:['#9d174d','#db2777'],emojis:'🌸 💖 ✨'},
+  'Grafite':{c:['#475569','#64748b','#94a3b8'],h:['#1e293b','#475569'],emojis:''},
+  'Original':null};
+let TP=Object.assign({},TP_PADRAO);
+const tpLogin=()=>localStorage.getItem('mariua_login')||'anon';
+const tpChave=()=>'mariua_tp_'+tpLogin();
+function tpEmojis(txt){ const g=(window.Intl&&Intl.Segmenter)?Array.from(new Intl.Segmenter('pt',{granularity:'grapheme'}).segment(txt||''),x=>x.segment):Array.from(txt||''); return g.filter(x=>/\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(x)); }
+function tpMontar(){ const em=TP.emoji?tpEmojis(TP.emojis):[]; TEMAS.meu={n:'Meu tema',e:'🎨',q:'personalizado',msg:'',c:TP.c.slice(),h:TP.h.slice(),k:Math.max(.1,TP.brilho/60),fx:{glow:TP.glow,feixe:TP.feixe,part:TP.part,vel:1/(+TP.rapidez||1)},d:{t:TP.modo==='sobe'?'sobe':'cai',i:em.length?em:['✨'],n:em.length?Math.max(0,Math.min(60,+TP.qtd||0)):0,tam:+TP.tam||24}}; }
+function tpCarregarLocal(){ try{ const l=JSON.parse(localStorage.getItem(tpChave())||'null'); TP=Object.assign({},TP_PADRAO,l||{}); }catch(e){ TP=Object.assign({},TP_PADRAO); } tpMontar(); }
+async function tpFb(){ if(!window._fbReady||window._tpFb) return; window._tpFb=1; try{ const d=await firebase.firestore().collection('temas').doc(tpLogin()).get(); if(d.exists&&(d.data().ver||0)>(TP.ver||0)){ TP=Object.assign({},TP_PADRAO,d.data()); try{ localStorage.setItem(tpChave(),JSON.stringify(TP)); }catch(e){} tpMontar(); TEMA_ATUAL=TEMA_ATUAL==='meu'?'__':TEMA_ATUAL; temasChecar(); } }catch(e){ console.warn(e); } }
+function tpLer(auto){ const g=id=>document.getElementById(id); if(!g('tp-c0')) return; TP.c=[g('tp-c0').value,g('tp-c1').value,g('tp-c2').value]; TP.h=[g('tp-h0').value,g('tp-h1').value]; TP.brilho=+g('tp-br').value; TP.rapidez=+g('tp-rap').value; TP.glow=g('tp-glow').checked; TP.feixe=g('tp-feixe').checked; TP.part=g('tp-part').checked; TP.emoji=g('tp-emoji').checked; TP.emojis=g('tp-emojis').value; TP.modo=g('tp-modo').value; TP.qtd=+g('tp-qtd').value; TP.tam=+g('tp-tam').value;
+  if(auto!==false){ TP.ativo=true; g('tp-ativo').checked=true; } else TP.ativo=g('tp-ativo').checked; tpVivo(); }
+function tpVivo(){ TEMA_PREVIEW='meu'; if(!TP.ativo){ temaAplicar(null); return; } tpMontar(); temaAplicar('meu',{silencioso:true,forcarDeco:true}); }
+function tpPreset(k){ const pr=TP_PRESETS[k]; if(k==='Original'||!pr){ TP=Object.assign({},TP_PADRAO,{ver:TP.ver}); tpModalPreencher(); TP.ativo=false; document.getElementById('tp-ativo').checked=false; tpVivo(); return; } Object.assign(TP,{c:pr.c.slice(),h:pr.h.slice(),emojis:pr.emojis,emoji:!!pr.emojis,ativo:true}); tpModalPreencher(); tpVivo(); }
+function tpModalPreencher(){ const g=id=>document.getElementById(id); g('tp-ativo').checked=!!TP.ativo; ['0','1','2'].forEach(i=>g('tp-c'+i).value=TP.c[+i]); ['0','1'].forEach(i=>g('tp-h'+i).value=TP.h[+i]); g('tp-br').value=TP.brilho; g('tp-rap').value=TP.rapidez; g('tp-glow').checked=TP.glow; g('tp-feixe').checked=TP.feixe; g('tp-part').checked=TP.part; g('tp-emoji').checked=TP.emoji; g('tp-emojis').value=TP.emojis; g('tp-modo').value=TP.modo; g('tp-qtd').value=TP.qtd; g('tp-tam').value=TP.tam; }
+function tpModal(){ tpCarregarLocal(); const pre=Object.keys(TP_PRESETS).map(k=>`<button class="tm-it" onclick="tpPreset('${k}')" style="padding:6px"><span style="display:block;height:14px;border-radius:6px;margin-bottom:4px;background:${TP_PRESETS[k]?'linear-gradient(90deg,'+TP_PRESETS[k].c.join(',')+')':'linear-gradient(90deg,#f6ecd2,#0a9ba0)'}"></span><b style="font-size:11px">${k}</b></button>`).join('');
+  tnModal(`<h3>✨ Meu tema</h3><div style="font-size:12px;color:#6b7c86;margin-bottom:6px">Cada pessoa monta o seu. Fica salvo no seu usuário e volta toda vez que você entra. Nos feriados e datas especiais, o tema da data aparece e depois o seu volta sozinho.</div>
+   <label class="tp-lin" style="margin:0"><input type="checkbox" id="tp-ativo" onchange="tpLer(false)"> <b>Usar o meu tema nos dias comuns</b></label>
+   <div style="font-size:12px;font-weight:700;margin-top:8px">Modelos</div><div class="tp-pre">${pre}</div>
+   <div style="font-size:12px;font-weight:700">Cores</div>
+   <div class="tp-lin"><label>Fundo 1 <input type="color" id="tp-c0" oninput="tpLer()"></label><label>Fundo 2 <input type="color" id="tp-c1" oninput="tpLer()"></label><label>Brilho <input type="color" id="tp-c2" oninput="tpLer()"></label><label>Topo A <input type="color" id="tp-h0" oninput="tpLer()"></label><label>Topo B <input type="color" id="tp-h1" oninput="tpLer()"></label></div>
+   <div style="font-size:12px;font-weight:700">Flashes de luz</div>
+   <div class="tp-lin"><label><input type="checkbox" id="tp-glow" onchange="tpLer()"> Manchas de luz</label><label><input type="checkbox" id="tp-feixe" onchange="tpLer()"> Feixe de luz</label><label><input type="checkbox" id="tp-part" onchange="tpLer()"> Partículas brilhando</label></div>
+   <div class="tp-lin"><label>Intensidade <input type="range" id="tp-br" min="10" max="100" oninput="tpLer()"></label><label>Velocidade <input type="range" id="tp-rap" min="0.5" max="2.5" step="0.1" oninput="tpLer()"></label></div>
+   <div style="font-size:12px;font-weight:700">Emojis decorativos</div>
+   <div class="tp-lin"><label><input type="checkbox" id="tp-emoji" onchange="tpLer()"> Mostrar emojis</label><input class="rd-in" id="tp-emojis" placeholder="Cole ou digite: 🚀 ⚡ 🌟" style="min-width:170px" oninput="tpLer()"><select id="tp-modo" class="rd-in" onchange="tpLer()"><option value="cai">Caem ↓</option><option value="sobe">Sobem ↑</option></select></div>
+   <div class="tp-lin"><label>Quantidade <input type="range" id="tp-qtd" min="1" max="60" oninput="tpLer()"></label><label>Tamanho <input type="range" id="tp-tam" min="12" max="48" oninput="tpLer()"></label></div>
+   <div style="margin-top:12px;display:flex;gap:8px"><button class="tn2-b g" onclick="tpSalvar()">💾 Salvar</button><button class="tn2-b" onclick="tpCancelar()">Cancelar</button></div>`);
+  tpModalPreencher(); const m=document.querySelector('.tn2-modal'); window._tpSalvando=false; TEMA_PREVIEW='meu'; tpVivo();
+  const obs=new MutationObserver(()=>{ if(!document.body.contains(m)){ obs.disconnect(); if(TEMA_PREVIEW==='meu'&&!window._tpSalvando) tpRestaurar(); } }); obs.observe(document.body,{childList:true}); }
+function tpRestaurar(){ tpCarregarLocal(); TEMA_PREVIEW=null; TEMA_ATUAL='__'; temasChecar(); if(TEMA_ATUAL==='__') temaAplicar(null); }
+function tpCancelar(){ const m=document.querySelector('.tn2-modal'); if(m) m.remove(); }
+function tpSalvar(){ tpLer(false); TP.ver=Date.now(); window._tpSalvando=true; try{ localStorage.setItem(tpChave(),JSON.stringify(TP)); }catch(e){ showToast('⚠️ Não consegui salvar neste navegador'); }
+  if(window._fbReady) firebase.firestore().collection('temas').doc(tpLogin()).set(TP).catch(e=>showToast('⚠️ Erro ao salvar no banco: '+e.message)); else showToast('⚠️ Salvo só neste navegador (sem conexão com o banco)');
+  const m=document.querySelector('.tn2-modal'); if(m) m.remove(); TEMA_PREVIEW=null; TEMA_ATUAL='__'; temasChecar(); if(TEMA_ATUAL==='__') temaAplicar(null);
+  const dt=new Date(), esp=temaCfg().ligado?(temaAniv(dt)?'aniversario':temaChave(dt)):null; showToast(esp&&TP.ativo?'✅ Salvo! Hoje aparece o tema "'+TEMAS[esp].n+'" e depois volta o seu.':'✅ Seu tema foi salvo'); }
+tpCarregarLocal();
+
+(function(){ const iniciar=()=>{ tpCarregarLocal(); setTimeout(temasChecar,500); waitFb(async()=>{ await tpFb(); }); setInterval(temasChecar,600000); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) temasChecar(); });
     new MutationObserver(()=>{ if(TEMA_ATUAL&&TEMAS[TEMA_ATUAL]) temaVars(TEMAS[TEMA_ATUAL],document.body.classList.contains('dark')); }).observe(document.body,{attributes:true,attributeFilter:['class']}); };
   if(document.readyState==='complete') iniciar(); else window.addEventListener('load',iniciar); })();
 
